@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KIRIN 不動産アプリプラットフォーム | 住まいの賢い管理・計画</title>
-<meta name="description" content="住宅ローン返済シミュレーター、不動産売却益計算、すみかえNAVI、KIRIN Insights、東京マンション管理費・修繕費マップ、生活利便性マップ。住まいの意思決定を支えるアプリ群へのポータル。">
+<meta name="description" content="住宅ローン返済シミュレーター、不動産売却益計算、すみかえNAVI、KIRIN Insights、東京マンション管理費・修繕費マップ、生活利便性マップ、路線価マップ。住まいの意思決定を支えるアプリ群へのポータル。">
 <link rel="icon" type="image/jpeg" href="img/giraffe-icon.jpg">
 <link rel="apple-touch-icon" href="img/giraffe-icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -231,7 +231,8 @@
   }
   .menu-tag.paid { border-color: var(--stamp-paid); color: var(--stamp-paid); }
   .menu-price { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
-  .menu-sub { font-size: 10.5px; line-height: 1.3; color: var(--stamp-paid); max-width: 7.6em; text-align: right; }
+  .menu-sub { font-size: 10.5px; line-height: 1.3; color: var(--stamp-paid); max-width: 9.5em; text-align: right; }
+  @media (max-width: 400px) { html[lang="en"] .menu-sub { max-width: 7em; } }
   .menu-list.sub a { font-size: 13.5px; color: var(--ink-paper); }
   @keyframes jump-flash {
     0% { box-shadow: 0 0 0 0 rgba(155,232,221,0); }
@@ -561,6 +562,7 @@
   .stop.stop-insights { border-top-color: #4a86d6; }
   .stop.stop-kanrihi { border-top-color: #6e7781; }
   .stop.stop-seikatsu { border-top-color: #4a90c4; }
+  .stop.stop-rosenka { border-top-color: #e0553c; }
   .stop.stop-soon { border-top-color: #8b1e3f; }
 
   .shine-chevron {
@@ -655,6 +657,7 @@
   .card-top.tint-sale { background: radial-gradient(120% 140% at 15% 15%, rgba(30,95,168,0.28), var(--navy-panel) 65%); }
   .card-top.tint-sumikae { background: radial-gradient(120% 140% at 15% 15%, rgba(227,165,74,0.28), var(--navy-panel) 65%); }
   .card-top.tint-seikatsu { background: radial-gradient(120% 140% at 15% 15%, rgba(74,144,196,0.28), var(--navy-panel) 65%); }
+  .card-top.tint-rosenka { background: radial-gradient(120% 140% at 15% 15%, rgba(224,85,60,0.26), var(--navy-panel) 65%); }
   .card-top.tint-soon { background: radial-gradient(120% 140% at 15% 15%, rgba(139,30,63,0.30), var(--navy-panel) 65%); }
   .card-top.tint-kanrihi { background: radial-gradient(120% 140% at 15% 15%, rgba(110,119,129,0.30), var(--navy-panel) 65%); }
   .card-top.tint-insights { background: radial-gradient(120% 140% at 15% 15%, rgba(74,134,214,0.28), var(--navy-panel) 65%); }
@@ -970,7 +973,12 @@
       <rect x="1" y="1" width="38" height="38" rx="9" fill="#FFFFFF"/>
       <image href="img/icon-seikatsu.png" x="3" y="3" width="34" height="34" preserveAspectRatio="xMidYMid meet"/>
     </symbol>
-    <!-- 07: Coming soon — えんじ色の「？」 -->
+    <!-- 07: 路線価マップ -->
+    <symbol id="icon-rosenka-real" viewBox="0 0 40 40">
+      <rect x="1" y="1" width="38" height="38" rx="9" fill="#FFFFFF"/>
+      <image href="img/icon-rosenka.png" x="3" y="3" width="34" height="34" preserveAspectRatio="xMidYMid meet"/>
+    </symbol>
+    <!-- 08: Coming soon — えんじ色の「？」 -->
     <symbol id="icon-soon-real" viewBox="0 0 40 40">
       <rect x="1" y="1" width="38" height="38" rx="9" fill="#8B1E3F"/>
       <text x="20" y="28.5" text-anchor="middle" font-family="Space Grotesk, Helvetica, Arial, sans-serif" font-weight="700" font-size="25" fill="#FFFFFF">?</text>
@@ -1106,14 +1114,23 @@
             </span>
             <span class="stop-label" data-i18n="l6">街の利便性を地図で確認する</span>
           </a>
-          <a href="#app-07" class="stop sky-tile stop-soon">
+          <a href="#app-07" class="stop sky-tile stop-rosenka">
             <span class="stop-bignum">07</span>
+            <span class="stop-q" data-i18n="q7">その土地、<br>路線価はいくら？</span>
+            <span class="stop-icon-row">
+              <span class="stop-icon"><svg viewBox="0 0 40 40"><use href="#icon-rosenka-real" /></svg></span>
+              <span class="stop-appname" data-i18n="a7">路線価マップ</span>
+            </span>
+            <span class="stop-label" data-i18n="l7">道路ごとの土地の評価を確認する</span>
+          </a>
+          <a href="#app-08" class="stop sky-tile stop-soon">
+            <span class="stop-bignum">08</span>
             <span class="stop-q">Coming soon!</span>
             <span class="stop-icon-row">
               <span class="stop-icon"><svg viewBox="0 0 40 40"><use href="#icon-soon-real" /></svg></span>
-              <span class="stop-appname" data-i18n="a7">準備中</span>
+              <span class="stop-appname" data-i18n="a8">準備中</span>
             </span>
-            <span class="stop-label" data-i18n="l7">新しいアプリを準備中</span>
+            <span class="stop-label" data-i18n="l8">新しいアプリを準備中</span>
           </a>
         </div>
       </div>
@@ -1297,17 +1314,44 @@
       </div>
     </div>
 
-    <!-- 07 coming soon -->
-    <div class="card ticked" id="app-07" data-price="soon">
+    <!-- 07 rosenka map -->
+    <div class="card ticked" id="app-07" data-jp-only data-price="freemium">
+      <span class="tick-br"></span><span class="tick-bl"></span>
+      <div class="card-top tint-rosenka">
+        <span class="card-bignum">07</span>
+        <div class="card-head">
+          <span class="head-icon"><svg viewBox="0 0 40 40"><use href="#icon-rosenka-real" /></svg></span>
+          <h2 data-i18n="n7">路線価マップ</h2>
+        </div>
+        <div class="price-row"><span class="price-tag free" data-i18n="p-free">無料</span><span class="price-sub" data-i18n="p-pin">地点登録は一部有料</span></div>
+        <p class="desc" data-i18n="d7">東京23区の土地の評価（路線価）を、道路ごとに地図で表示。見たい地点を選ぶと、周りの道路の路線価が方角ごとにわかります。地点の登録やGoogleマップのリンクでの検索にも対応し、生活利便性マップと行き来できます。</p>
+      </div>
+      <div class="card-divider"></div>
+      <div class="shot-wrap">
+        <div class="shot-frame">
+          <div class="shot-chrome"><span></span><span></span><span></span></div>
+          <div class="shot-stage"><img class="zoomable" data-full="img/promo-rosenka-full.jpg" src="img/promo-rosenka.jpg" alt="路線価マップの紹介画像" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="lang-note en-only">※ Currently available in Japanese only</p>
+        <a class="card-cta" data-i18n="cta-open" href="https://seikatsu-map.pages.dev/rosenka" target="_blank" rel="noopener">
+          アプリを開く <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 08 coming soon -->
+    <div class="card ticked" id="app-08" data-price="soon">
       <span class="tick-br"></span><span class="tick-bl"></span>
       <div class="card-top tint-soon">
-        <span class="card-bignum">07</span>
+        <span class="card-bignum">08</span>
         <div class="card-head">
           <span class="head-icon"><svg viewBox="0 0 40 40"><use href="#icon-soon-real" /></svg></span>
           <h2>Coming soon!</h2>
         </div>
         <div class="price-row"><span class="price-tag soon" data-i18n="p-soon">準備中</span></div>
-        <p class="desc" data-i18n="d7">新しいアプリを準備中です。公開まで、もう少しお待ちください。</p>
+        <p class="desc" data-i18n="d8">新しいアプリを準備中です。公開まで、もう少しお待ちください。</p>
       </div>
       <div class="card-divider"></div>
       <div class="shot-wrap">
@@ -1346,7 +1390,7 @@
 
     <div class="faq-item">
       <p class="faq-q"><span class="q-mark">Q.</span><span data-i18n="fq4">料金はかかりますか？</span></p>
-      <p class="faq-a" data-i18n="fa4">住宅ローン返済シミュレーター、Insights、東京マンション管理費・修繕費マップは無料でご利用いただけます。生活利便性マップも無料でご利用いただけますが、経路検索機能は有料です（詳しくは<a href="https://note.com/kirin34567/n/n456e6a9a0f7b" target="_blank" rel="noopener">noteの記事</a>をご覧ください）。不動産売却益計算シミュレーターとすみかえNAVIは有料で、note.comでご購入いただくとアプリへのリンクとパスコードが発行されます。</p>
+      <p class="faq-a" data-i18n="fa4">住宅ローン返済シミュレーター、Insights、東京マンション管理費・修繕費マップは無料でご利用いただけます。生活利便性マップも無料でご利用いただけますが、経路検索機能は有料です（詳しくは<a href="https://note.com/kirin34567/n/n456e6a9a0f7b" target="_blank" rel="noopener">noteの記事</a>をご覧ください）。路線価マップも無料でご利用いただけますが、地点登録機能の一部は有料です。不動産売却益計算シミュレーターとすみかえNAVIは有料で、note.comでご購入いただくとアプリへのリンクとパスコードが発行されます。</p>
     </div>
 
     <div class="faq-item">
@@ -1409,7 +1453,8 @@
       const price = card.dataset.price || (card.querySelector('.paid-cta') ? 'paid' : 'free');
       const paid = price === 'paid';
       const soon = price === 'soon';
-      const sub = price === 'freemium' ? '<span class="menu-sub">' + (en ? 'Route search is paid' : '経路検索は有料') + '</span>' : '';
+      const subEl = price === 'freemium' ? card.querySelector('.price-sub') : null;
+      const sub = subEl ? '<span class="menu-sub">' + subEl.textContent + '</span>' : '';
       const li = document.createElement('li');
       li.innerHTML =
         '<a href="#' + card.id + '">' +
@@ -1537,9 +1582,15 @@
       'p-paid': 'Paid',
       'p-route': 'Route search is paid',
       'p-soon': 'Soon',
-      a7: 'In preparation',
-      l7: 'A new app is on the way',
-      d7: 'A new app is in the works. Please stay tuned for its release.',
+      q7: 'How much is that land<br>valued by road?',
+      a7: 'Rosenka Map',
+      l7: 'Check land values road by road',
+      n7: 'Rosenka (Road Price) Map',
+      d7: 'Shows rosenka &mdash; the per-road land valuations used in Japan &mdash; on a map for Tokyo&rsquo;s 23 wards. Pick any spot to see the rosenka of the surrounding roads by direction. You can also save spots, search via Google Maps links and switch to the Livability Map.',
+      'p-pin': 'Some point-saving features are paid',
+      a8: 'In preparation',
+      l8: 'A new app is on the way',
+      d8: 'A new app is in the works. Please stay tuned for its release.',
       'cta-open': 'Open app <span class="arrow">&rarr;</span>',
       'cta-note': 'View on note (Japanese) <span class="arrow">&rarr;</span>',
       fq1: 'What is this site?',
@@ -1549,7 +1600,7 @@
       fq3: 'Is it safe? Is the information I enter sent anywhere?',
       fa3: 'The simulators are designed to run their calculations in your browser and do not send or store what you enter on external servers. To improve the site we use Google Analytics, which collects only anonymized access data such as pages viewed and time on page. The amounts and household details you enter are never sent to Google Analytics. For details, see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s Privacy Policy</a>.',
       fq4: 'Is there a fee?',
-      fa4: 'The Mortgage Repayment Simulator, Insights and the Tokyo Condo Management &amp; Repair Fee Map are free. The Livability Map is also free, but its route search feature is paid (see the <a href="https://note.com/kirin34567/n/n456e6a9a0f7b" target="_blank" rel="noopener">note article</a>, in Japanese, for details). The Property Sale Profit Simulator and Sumikae NAVI are paid: when you purchase them on note.com (in Japanese), you receive a link to the app and a passcode.',
+      fa4: 'The Mortgage Repayment Simulator, Insights and the Tokyo Condo Management &amp; Repair Fee Map are free. The Livability Map is also free, but its route search feature is paid (see the <a href="https://note.com/kirin34567/n/n456e6a9a0f7b" target="_blank" rel="noopener">note article</a>, in Japanese, for details). The Rosenka Map is also free, but some of its point-saving features are paid. The Property Sale Profit Simulator and Sumikae NAVI are paid: when you purchase them on note.com (in Japanese), you receive a link to the app and a passcode.',
       fq5: 'Can I rely on the results as they are?',
       fa5: 'Each app&rsquo;s results are estimates based on general calculation logic. Please confirm actual interest rates, tax amounts, lending criteria and so on with financial institutions, tax accountants or other professionals, and use the results at your own discretion.',
       fq6: 'How do I report a bug or ask a question?',
