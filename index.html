@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KIRIN 不動産アプリプラットフォーム | 住まいの賢い管理・計画</title>
-<meta name="description" content="住宅ローン返済シミュレーター、不動産売却益計算、すみかえNAVI、KIRIN Insights、東京マンション管理費・修繕費マップ、生活利便性マップ、路線価マップ。住まいの意思決定を支えるアプリ群へのポータル。">
+<meta name="description" content="住宅ローン返済シミュレーター、不動産売却益計算、すみかえNAVI、KIRIN Insights、東京マンション管理費・修繕費マップ、生活利便性マップ、路線価マップ、駅スコアランキング、任侠マップ。住まいの意思決定を支えるアプリ群へのポータル。">
 <link rel="icon" type="image/jpeg" href="img/giraffe-icon.jpg">
 <link rel="apple-touch-icon" href="img/giraffe-icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,7 +67,7 @@
   .icon-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
   .ticked { position: relative; }
-  #lifecycle, #faq { scroll-margin-top: 92px; }
+  #lifecycle, #faq, #extra { scroll-margin-top: 92px; }
   .ticked::before, .ticked::after,
   .ticked .tick-br, .ticked .tick-bl {
     content: "";
@@ -563,6 +563,8 @@
   .stop.stop-kanrihi { border-top-color: #6e7781; }
   .stop.stop-seikatsu { border-top-color: #4a90c4; }
   .stop.stop-rosenka { border-top-color: #e0553c; }
+  .stop.stop-eki { border-top-color: #c9a24e; }
+  .stop.stop-ninkyo { border-top-color: #7d8590; }
   .stop.stop-soon { border-top-color: #8b1e3f; }
 
   .shine-chevron {
@@ -658,6 +660,9 @@
   .card-top.tint-sumikae { background: radial-gradient(120% 140% at 15% 15%, rgba(227,165,74,0.28), var(--navy-panel) 65%); }
   .card-top.tint-seikatsu { background: radial-gradient(120% 140% at 15% 15%, rgba(74,144,196,0.28), var(--navy-panel) 65%); }
   .card-top.tint-rosenka { background: radial-gradient(120% 140% at 15% 15%, rgba(224,85,60,0.26), var(--navy-panel) 65%); }
+  .card-top.tint-eki { background: radial-gradient(120% 140% at 15% 15%, rgba(201,162,78,0.26), var(--navy-panel) 65%); }
+  .card-top.tint-ninkyo { background: radial-gradient(120% 140% at 15% 15%, rgba(125,133,144,0.28), var(--navy-panel) 65%); }
+  .card-top.tint-mosaic { background: radial-gradient(120% 140% at 15% 15%, rgba(216,178,90,0.22), var(--navy-panel) 65%); }
   .card-top.tint-soon { background: radial-gradient(120% 140% at 15% 15%, rgba(139,30,63,0.30), var(--navy-panel) 65%); }
   .card-top.tint-kanrihi { background: radial-gradient(120% 140% at 15% 15%, rgba(110,119,129,0.30), var(--navy-panel) 65%); }
   .card-top.tint-insights { background: radial-gradient(120% 140% at 15% 15%, rgba(74,134,214,0.28), var(--navy-panel) 65%); }
@@ -704,6 +709,9 @@
   .price-tag.paid { border-color: var(--stamp-paid); color: var(--stamp-paid); }
   .price-tag.soon, .menu-tag.soon { border-color: #b4566f; color: #e48aa1; }
   /* 07の台紙：準備中の表示 */
+  .grid-extra-wrap { margin-top: 10px; }
+  .grid-extra-note { font-size: 13px; color: var(--ink-muted); margin: -12px 0 18px; }
+  .soon-stage .stage-label { font-family: var(--font-jp); font-size: 14px; font-weight: 500; letter-spacing: 0.04em; color: var(--ink-muted); }
   .shot-stage.soon-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
   .soon-stage svg { width: 96px; height: 96px; filter: drop-shadow(0 10px 24px rgba(0,0,0,0.6)); }
   .soon-stage span { font-family: var(--font-num); font-weight: 600; font-size: 22px; letter-spacing: 0.12em; color: #fff; }
@@ -978,7 +986,22 @@
       <rect x="1" y="1" width="38" height="38" rx="9" fill="#FFFFFF"/>
       <image href="img/icon-rosenka.png" x="3" y="3" width="34" height="34" preserveAspectRatio="xMidYMid meet"/>
     </symbol>
-    <!-- 08: Coming soon — えんじ色の「？」 -->
+    <!-- 08: 駅スコアランキング（🚉） -->
+    <symbol id="icon-eki-real" viewBox="0 0 40 40">
+      <rect x="1" y="1" width="38" height="38" rx="9" fill="#FFFFFF"/>
+      <text x="20" y="28" text-anchor="middle" font-size="22" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">&#x1F689;</text>
+    </symbol>
+    <!-- 09: 任侠マップ -->
+    <symbol id="icon-ninkyo-real" viewBox="0 0 40 40">
+      <rect x="1" y="1" width="38" height="38" rx="9" fill="#ECE3D1"/>
+      <image href="img/icon-ninkyo.png" x="1" y="1" width="38" height="38" clip-path="inset(0 round 9px)" preserveAspectRatio="xMidYMid slice"/>
+    </symbol>
+    <!-- 番外編: MOSAIC STUDIO -->
+    <symbol id="icon-mosaic-real" viewBox="0 0 40 40">
+      <rect x="1" y="1" width="38" height="38" rx="9" fill="#0F1217" stroke="#3a3f47" stroke-width="0.8"/>
+      <image href="img/icon-mosaic.png" x="1" y="1" width="38" height="38" clip-path="inset(0 round 9px)" preserveAspectRatio="xMidYMid slice"/>
+    </symbol>
+    <!-- 10: Coming soon — えんじ色の「？」 -->
     <symbol id="icon-soon-real" viewBox="0 0 40 40">
       <rect x="1" y="1" width="38" height="38" rx="9" fill="#8B1E3F"/>
       <text x="20" y="28.5" text-anchor="middle" font-family="Space Grotesk, Helvetica, Arial, sans-serif" font-weight="700" font-size="25" fill="#FFFFFF">?</text>
@@ -1003,6 +1026,8 @@
 <nav class="menu-drawer" id="app-menu" aria-label="アプリメニュー">
   <p class="menu-group-title" data-i18n="m-apps">アプリ一覧</p>
   <ul class="menu-list" id="menu-apps"></ul>
+  <p class="menu-group-title" data-i18n="h-extra">番外編</p>
+  <ul class="menu-list" id="menu-extra"></ul>
   <p class="menu-group-title" data-i18n="m-about">このサイトについて</p>
   <ul class="menu-list sub">
     <li><a href="#lifecycle" data-i18n="h-life">アプリの用途・関係性</a></li>
@@ -1123,14 +1148,32 @@
             </span>
             <span class="stop-label" data-i18n="l7">道路ごとの土地の評価を確認する</span>
           </a>
-          <a href="#app-08" class="stop sky-tile stop-soon">
+          <a href="#app-08" class="stop sky-tile stop-eki">
             <span class="stop-bignum">08</span>
+            <span class="stop-q" data-i18n="q8">その駅、<br>どれくらい便利？</span>
+            <span class="stop-icon-row">
+              <span class="stop-icon"><svg viewBox="0 0 40 40"><use href="#icon-eki-real" /></svg></span>
+              <span class="stop-appname" data-i18n="a8">駅スコア<br>ランキング</span>
+            </span>
+            <span class="stop-label" data-i18n="l8">駅の便利さをスコアで比べる</span>
+          </a>
+          <a href="#app-09" class="stop sky-tile stop-ninkyo">
+            <span class="stop-bignum">09</span>
+            <span class="stop-q" data-i18n="q9">近くに暴力団の<br>拠点はない？</span>
+            <span class="stop-icon-row">
+              <span class="stop-icon"><svg viewBox="0 0 40 40"><use href="#icon-ninkyo-real" /></svg></span>
+              <span class="stop-appname" data-i18n="a9">任侠マップ</span>
+            </span>
+            <span class="stop-label" data-i18n="l9">住まい選びの安全を確認する</span>
+          </a>
+          <a href="#app-10" class="stop sky-tile stop-soon">
+            <span class="stop-bignum">10</span>
             <span class="stop-q">Coming soon!</span>
             <span class="stop-icon-row">
               <span class="stop-icon"><svg viewBox="0 0 40 40"><use href="#icon-soon-real" /></svg></span>
-              <span class="stop-appname" data-i18n="a8">準備中</span>
+              <span class="stop-appname" data-i18n="a10">準備中</span>
             </span>
-            <span class="stop-label" data-i18n="l8">新しいアプリを準備中</span>
+            <span class="stop-label" data-i18n="l10">新しいアプリを準備中</span>
           </a>
         </div>
       </div>
@@ -1341,17 +1384,70 @@
       </div>
     </div>
 
-    <!-- 08 coming soon -->
-    <div class="card ticked" id="app-08" data-price="soon">
+    <!-- 08 eki score -->
+    <div class="card ticked" id="app-08" data-price="free">
+      <span class="tick-br"></span><span class="tick-bl"></span>
+      <div class="card-top tint-eki">
+        <span class="card-bignum">08</span>
+        <div class="card-head">
+          <span class="head-icon"><svg viewBox="0 0 40 40"><use href="#icon-eki-real" /></svg></span>
+          <h2 data-i18n="n8">駅スコアランキング</h2>
+        </div>
+        <div class="price-row"><span class="price-tag free" data-i18n="p-free">無料</span></div>
+        <p class="desc" data-i18n="d8">東京23区488駅の便利さを、乗降客数・路線数・店舗数の3項目からスコア化。総合スコアとTierを一覧で比べられ、駅をクリックすると3項目の内訳を表示。区ごと・路線ごとの平均点や地図表示にも対応。日本語・英語で使えます。</p>
+      </div>
+      <div class="card-divider"></div>
+      <div class="shot-wrap">
+        <div class="shot-frame">
+          <div class="shot-chrome"><span></span><span></span><span></span></div>
+          <div class="shot-stage"><img class="zoomable" data-full="img/promo-eki-full.jpg" src="img/promo-eki.jpg" alt="駅スコアランキングの紹介画像" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <a class="card-cta" data-i18n="cta-open" href="https://kirinsan4567.github.io/eki-score/" target="_blank" rel="noopener">
+          アプリを開く <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 09 ninkyo map -->
+    <div class="card ticked" id="app-09" data-jp-only data-price="free">
+      <span class="tick-br"></span><span class="tick-bl"></span>
+      <div class="card-top tint-ninkyo">
+        <span class="card-bignum">09</span>
+        <div class="card-head">
+          <span class="head-icon"><svg viewBox="0 0 40 40"><use href="#icon-ninkyo-real" /></svg></span>
+          <h2 data-i18n="n9">任侠マップ（暴力団拠点マップ）</h2>
+        </div>
+        <div class="price-row"><span class="price-tag free" data-i18n="p-free">無料</span></div>
+        <p class="desc" data-i18n="d9">全国の暴力団事務所・拠点の分布を地図で可視化。住まいや物件を選ぶときに、周辺の状況を確かめる参考にできます。</p>
+      </div>
+      <div class="card-divider"></div>
+      <div class="shot-wrap">
+        <div class="shot-frame">
+          <div class="shot-chrome"><span></span><span></span><span></span></div>
+          <div class="shot-stage"><img class="zoomable" data-full="img/promo-ninkyo-full.jpg" src="img/promo-ninkyo.jpg" alt="任侠マップの紹介画像" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="lang-note en-only">※ Currently available in Japanese only</p>
+        <a class="card-cta" data-i18n="cta-open" href="https://kirinsan4567.github.io/ninkyomap/" target="_blank" rel="noopener">
+          アプリを開く <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 10 coming soon -->
+    <div class="card ticked" id="app-10" data-price="soon">
       <span class="tick-br"></span><span class="tick-bl"></span>
       <div class="card-top tint-soon">
-        <span class="card-bignum">08</span>
+        <span class="card-bignum">10</span>
         <div class="card-head">
           <span class="head-icon"><svg viewBox="0 0 40 40"><use href="#icon-soon-real" /></svg></span>
           <h2>Coming soon!</h2>
         </div>
         <div class="price-row"><span class="price-tag soon" data-i18n="p-soon">準備中</span></div>
-        <p class="desc" data-i18n="d8">新しいアプリを準備中です。公開まで、もう少しお待ちください。</p>
+        <p class="desc" data-i18n="d10">新しいアプリを準備中です。公開まで、もう少しお待ちください。</p>
       </div>
       <div class="card-divider"></div>
       <div class="shot-wrap">
@@ -1364,6 +1460,40 @@
         </div>
       </div>
       <div class="card-body"></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="grid-wrap grid-extra-wrap" id="extra">
+  <p class="grid-heading" data-i18n="h-extra">番外編</p>
+  <p class="grid-extra-note" data-i18n="extra-note">住まいとは関係ありませんが、KIRINが作ったアプリです。</p>
+  <div class="grid grid-extra">
+
+    <!-- EX mosaic studio -->
+    <div class="card ticked" id="app-ex1" data-price="free">
+      <span class="tick-br"></span><span class="tick-bl"></span>
+      <div class="card-top tint-mosaic">
+        <span class="card-bignum">EX</span>
+        <div class="card-head">
+          <span class="head-icon"><svg viewBox="0 0 40 40"><use href="#icon-mosaic-real" /></svg></span>
+          <h2>MOSAIC STUDIO</h2>
+        </div>
+        <div class="price-row"><span class="price-tag free" data-i18n="p-free">無料</span></div>
+        <p class="desc" data-i18n="dex1">画像のモザイク加工やコラージュに加え、𝕏の短冊分割、Instagramのグリッド・カルーセル分割、Threads向けなど、SNSの分割投稿用画像を作れる。画像や個人情報をサーバーに一切送信せず、オフラインでも使えます。</p>
+      </div>
+      <div class="card-divider"></div>
+      <div class="shot-wrap">
+        <div class="shot-frame">
+          <div class="shot-chrome"><span></span><span></span><span></span></div>
+          <div class="shot-stage"><img class="zoomable" data-full="img/promo-mosaic-full.jpg" src="img/promo-mosaic.jpg" alt="MOSAIC STUDIOの紹介画像" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <a class="card-cta" data-i18n="cta-open" href="https://mosaic-studio-kirin.pages.dev/" target="_blank" rel="noopener">
+          アプリを開く <span class="arrow">→</span>
+        </a>
+      </div>
     </div>
 
   </div>
@@ -1390,7 +1520,7 @@
 
     <div class="faq-item">
       <p class="faq-q"><span class="q-mark">Q.</span><span data-i18n="fq4">料金はかかりますか？</span></p>
-      <p class="faq-a" data-i18n="fa4">住宅ローン返済シミュレーター、Insights、東京マンション管理費・修繕費マップは無料でご利用いただけます。生活利便性マップも無料でご利用いただけますが、経路検索機能は有料です（詳しくは<a href="https://note.com/kirin34567/n/n456e6a9a0f7b" target="_blank" rel="noopener">noteの記事</a>をご覧ください）。路線価マップも無料でご利用いただけますが、地点登録機能の一部は有料です。不動産売却益計算シミュレーターとすみかえNAVIは有料で、note.comでご購入いただくとアプリへのリンクとパスコードが発行されます。</p>
+      <p class="faq-a" data-i18n="fa4">住宅ローン返済シミュレーター、Insights、東京マンション管理費・修繕費マップ、駅スコアランキング、任侠マップ、MOSAIC STUDIOは無料でご利用いただけます。生活利便性マップも無料でご利用いただけますが、経路検索機能は有料です（詳しくは<a href="https://note.com/kirin34567/n/n456e6a9a0f7b" target="_blank" rel="noopener">noteの記事</a>をご覧ください）。路線価マップも無料でご利用いただけますが、地点登録機能の一部は有料です。不動産売却益計算シミュレーターとすみかえNAVIは有料で、note.comでご購入いただくとアプリへのリンクとパスコードが発行されます。</p>
     </div>
 
     <div class="faq-item">
@@ -1440,13 +1570,16 @@
     const drawer = document.getElementById('app-menu');
     const backdrop = document.querySelector('.menu-backdrop');
     const list = document.getElementById('menu-apps');
-    const cards = document.querySelectorAll('.grid .card[id]');
+    const cards = document.querySelectorAll('.grid:not(.grid-extra) .card[id]');
+    const extraList = document.getElementById('menu-extra');
+    const extraCards = document.querySelectorAll('.grid-extra .card[id]');
 
     // カードからメニュー項目を自動生成（カードを足せばメニューにも出る）
     window.buildAppMenu = function () {
-    list.innerHTML = '';
     const en = document.documentElement.lang === 'en';
-    cards.forEach(card => {
+    [[list, cards], [extraList, extraCards]].forEach(([ul, group]) => {
+    ul.innerHTML = '';
+    group.forEach(card => {
       const num = card.querySelector('.card-bignum')?.textContent.trim() || '';
       const name = card.querySelector('h2')?.textContent.trim() || '';
       const icon = card.querySelector('.head-icon use')?.getAttribute('href') || '';
@@ -1464,7 +1597,8 @@
           '<span class="menu-price"><span class="menu-tag' + (paid ? ' paid' : soon ? ' soon' : '') + '">' + (soon ? (en ? 'Soon' : '準備中') : paid ? (en ? 'Paid' : '有料') : (en ? 'Free' : '無料')) + '</span>' + sub + '</span>' +
         '</a>';
       li.querySelector('.menu-name').textContent = name;
-      list.appendChild(li);
+      ul.appendChild(li);
+    });
     });
     };
     buildAppMenu();
@@ -1588,9 +1722,23 @@
       n7: 'Rosenka (Road Price) Map',
       d7: 'Shows rosenka &mdash; the per-road land valuations used in Japan &mdash; on a map for Tokyo&rsquo;s 23 wards. Pick any spot to see the rosenka of the surrounding roads by direction. You can also save spots, search via Google Maps links and switch to the Livability Map.',
       'p-pin': 'Some point-saving features are paid',
-      a8: 'In preparation',
-      l8: 'A new app is on the way',
-      d8: 'A new app is in the works. Please stay tuned for its release.',
+      q8: 'How convenient<br>is that station?',
+      a8: 'Station Score<br>Ranking',
+      l8: 'Compare stations by score',
+      n8: 'Station Score Ranking',
+      d8: 'Scores the convenience of 488 stations in Tokyo&rsquo;s 23 wards on three measures: passenger numbers, number of lines and number of shops. Compare overall scores and tiers in one list, and click a station to see the breakdown. Also shows averages by ward and by line, plus a map view. Available in Japanese and English.',
+      q9: 'Are there yakuza offices<br>nearby?',
+      a9: 'Ninkyo Map',
+      l9: 'Check safety when choosing a home',
+      n9: 'Ninkyo Map (Yakuza Office Map)',
+      d9: 'Maps where organized-crime (yakuza) offices are located across Japan &mdash; a reference for checking the surroundings when choosing a home or property.',
+      'img-soon': 'Image coming soon',
+      'h-extra': 'Extras',
+      'extra-note': 'Not about housing, but also made by KIRIN.',
+      dex1: 'Blur and pixelate images, make collages, and create split images for multi-post layouts on SNS &mdash; strips for X, grids and carousels for Instagram, and Threads. Nothing is sent to a server, not even images or personal data, and it works offline.',
+      a10: 'In preparation',
+      l10: 'A new app is on the way',
+      d10: 'A new app is in the works. Please stay tuned for its release.',
       'cta-open': 'Open app <span class="arrow">&rarr;</span>',
       'cta-note': 'View on note (Japanese) <span class="arrow">&rarr;</span>',
       fq1: 'What is this site?',
@@ -1600,7 +1748,7 @@
       fq3: 'Is it safe? Is the information I enter sent anywhere?',
       fa3: 'The simulators are designed to run their calculations in your browser and do not send or store what you enter on external servers. To improve the site we use Google Analytics, which collects only anonymized access data such as pages viewed and time on page. The amounts and household details you enter are never sent to Google Analytics. For details, see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s Privacy Policy</a>.',
       fq4: 'Is there a fee?',
-      fa4: 'The Mortgage Repayment Simulator, Insights and the Tokyo Condo Management &amp; Repair Fee Map are free. The Livability Map is also free, but its route search feature is paid (see the <a href="https://note.com/kirin34567/n/n456e6a9a0f7b" target="_blank" rel="noopener">note article</a>, in Japanese, for details). The Rosenka Map is also free, but some of its point-saving features are paid. The Property Sale Profit Simulator and Sumikae NAVI are paid: when you purchase them on note.com (in Japanese), you receive a link to the app and a passcode.',
+      fa4: 'The Mortgage Repayment Simulator, Insights, the Tokyo Condo Management &amp; Repair Fee Map, the Station Score Ranking, the Ninkyo Map and MOSAIC STUDIO are free. The Livability Map is also free, but its route search feature is paid (see the <a href="https://note.com/kirin34567/n/n456e6a9a0f7b" target="_blank" rel="noopener">note article</a>, in Japanese, for details). The Rosenka Map is also free, but some of its point-saving features are paid. The Property Sale Profit Simulator and Sumikae NAVI are paid: when you purchase them on note.com (in Japanese), you receive a link to the app and a passcode.',
       fq5: 'Can I rely on the results as they are?',
       fa5: 'Each app&rsquo;s results are estimates based on general calculation logic. Please confirm actual interest rates, tax amounts, lending criteria and so on with financial institutions, tax accountants or other professionals, and use the results at your own discretion.',
       fq6: 'How do I report a bug or ask a question?',
