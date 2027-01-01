@@ -60,8 +60,8 @@ button,th,[data-k],[data-z],h1,h2{user-select:none;-webkit-user-select:none}
 .dash .k{font-size:clamp(66px,17vw,122px);line-height:1}.dash .y{font-size:clamp(17px,4.4vw,24px);font-weight:700;line-height:1.3}
 .dash em{font-style:normal;font-size:13px;display:block}
 #pic{width:100%;display:block}
-.ctl{display:flex;justify-content:center;align-items:center;gap:10px;margin:2px auto 6px;padding:0 10px}
-.ctl>button{white-space:nowrap;padding:6px 12px}.bar>span{display:flex;gap:8px;align-items:center}.bar button{font-size:14px;padding:6px 12px}#snd{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center}#snd[aria-pressed=true] .sof,#snd[aria-pressed=false] .son{display:none}#snd[aria-pressed=false]{opacity:.75}.pm{display:grid;gap:8px}.pm button{padding:6px 14px}
+.ctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:2px auto 6px;padding:0 10px}
+.ctl>button{white-space:nowrap;padding:6px 12px}.bar>span{display:flex;gap:8px;align-items:center}.bar button{font-size:14px;padding:6px 12px}#snd{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center}#snd[aria-pressed=true] .sof,#snd[aria-pressed=false] .son{display:none}#snd[aria-pressed=false]{opacity:.75}.pm{display:grid;gap:8px;justify-self:end}.pm button{padding:6px 14px}
 .reels{display:flex;align-items:center;background:light-dark(#fffaf0,#120d06);border-radius:12px;padding:0 10px;position:relative;font-weight:700;color:var(--ink);--r:#b5301c}
 .reels::before{content:"";position:absolute;inset:38px 4px;border-radius:8px;background:var(--hit)}
 .reel{height:114px;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;position:relative;cursor:grab;user-select:none;-webkit-user-select:none;padding:38px 0;-webkit-mask:linear-gradient(#0005,#000 35%,#000 65%,#0005);mask:linear-gradient(#0005,#000 35%,#000 65%,#0005)}
@@ -71,19 +71,22 @@ button,th,[data-k],[data-z],h1,h2{user-select:none;-webkit-user-select:none}
 .mach{position:relative;max-width:1000px;margin:auto}
 #gear{display:block;width:100%;max-width:760px;margin:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;position:relative;z-index:1;margin-bottom:-4.5%}
 #gear:active{cursor:grabbing}#gear text,#gg text{text-anchor:middle;dominant-baseline:central;fill:#fff;pointer-events:none}#gear .hit text{fill:currentColor}
-.two{display:grid;grid-template-columns:45fr 55fr;grid-template-rows:auto auto 1fr auto auto auto auto auto auto auto;color:#fff}.two>div{grid-row:span 10;display:grid!important;grid-template-rows:subgrid;align-content:start}.why{grid-row:span 5;display:grid;grid-template-rows:subgrid;row-gap:0}.why svg{align-self:center}.why h3{margin:0 0 6px}.why p{margin-top:6px}
+.two{display:grid;grid-template-columns:45fr 55fr;grid-template-rows:auto auto 1fr auto auto auto auto auto auto auto auto;color:#fff}.two>div{grid-row:span 11;display:grid!important;grid-template-rows:subgrid;align-content:start}.why{grid-row:span 6;display:grid;grid-template-rows:subgrid;row-gap:0}.why svg{align-self:center}.why h3{margin:0 0 6px}.why p{margin-top:6px}
 .two>div{padding:clamp(34px,6vw,62px) clamp(8px,2.4vw,28px) 22px;display:flex;flex-direction:column;gap:14px}
 .two>div:first-child{background:var(--R)}.two>div:last-child{background:var(--B)}
 .two h2{margin:0;font-size:clamp(20px,5vw,34px)}.two h3{font-size:17px;margin-bottom:4px}.two p{font-size:14px;line-height:1.55}
 .rule{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:700;font-size:15px}.rule b{background:#fff;border-radius:8px;padding:0 9px;font-size:25px;line-height:38px}.two>div:first-child .rule b{color:var(--R)}.two>div:last-child .rule b{color:var(--B)}
-.d2y{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;max-width:340px;margin-top:10px;text-align:center}.d2y>div{background:#ffffff1c;border-radius:8px;padding:6px 2px;line-height:1.35;font-weight:700}.d2y b{display:block;font-size:22px}.d2y small{display:block;font-size:13px;font-weight:400}.d2y i{font-style:normal;font-size:20px;font-weight:700}
-.eto{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 8px;max-width:340px}.eto>div{background:#ffffff1c;border-radius:8px;padding:6px 2px;text-align:center;line-height:1.35;font-weight:700}.eto b{font-size:24px}.eto small{display:block;font-size:13px;font-weight:400}.eto .k{font-size:28px;display:block}
+.pl{display:flex;gap:6px;width:100%;max-width:300px;margin:8px auto 0}.pl button{width:44px;padding:0;display:flex;align-items:center;justify-content:center;gap:5px;font-size:14px;font-weight:700;white-space:nowrap;border-radius:10px}.pl button:nth-child(2){flex:1;background:#fff;border-color:#fff}.two>div:first-child .pl button:nth-child(2){color:var(--R)}.two>div:last-child .pl button:nth-child(2){color:var(--B)}
+.why .pl svg{width:20px;height:20px;flex:none;max-height:none}.dg,.wg,#ea,#ju{cursor:pointer;transform-box:fill-box}.dg,.wg{transform-origin:center;transition:transform .09s}.dg.lk,.wg.lk{box-shadow:none!important}.dg.lk circle,.wg.lk .wd{stroke:#fff;stroke-width:2.5}.wg:hover .wd{stroke:#ffd23f;stroke-width:2.5}
+@media(max-width:640px){.pl{gap:4px}.pl button{width:38px;gap:3px;font-size:13px}.why .pl svg{width:16px;height:16px}}
+.d2y{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;width:100%;max-width:340px;margin:10px auto 0;text-align:center}.d2y>div{background:#ffffff1c;border-radius:8px;padding:6px 2px;line-height:1.35;font-weight:700}.d2y b{display:block;font-size:22px}.d2y small{display:block;font-size:13px;font-weight:400}.d2y i{font-style:normal;font-size:20px;font-weight:700}
+.eto{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px auto 8px;width:100%;max-width:340px}.eto>div{background:#ffffff1c;border-radius:8px;padding:6px 2px;text-align:center;line-height:1.35;font-weight:700}.eto b{font-size:24px}.eto small{display:block;font-size:13px;font-weight:400}.eto .k{font-size:28px;display:block}
 .tiles{display:grid;gap:4px;flex:1}#t1{grid-template-columns:repeat(5,1fr)}#t2{grid-template-columns:repeat(6,1fr)}
 .tiles button{border:0;border-radius:8px;background:#ffffff1c;padding:6px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;line-height:1.15}
 .tiles .ic{font-size:clamp(26px,5vw,42px)}.tiles small{font-size:12px;margin-top:4px}.tiles .k{font-size:22px}.tiles button{position:relative}.tiles i{position:absolute;left:6px;top:4px;font:400 11px/1.2 sans-serif;opacity:.75}
 .tiles .on{background:#fff}#t1 .on{color:var(--R)}#t2 .on{color:var(--B)}
 .why svg{width:100%;display:block;max-height:190px}.why #w2,.why #w1{max-height:340px}.why text{fill:#fff;text-anchor:middle;dominant-baseline:central}
-.two .nx{align-self:start;justify-self:start;font-size:15px;padding:6px 12px}
+.two .nx{align-self:start;justify-self:center;font-size:15px;padding:6px 12px}
 @media(max-width:640px){#t1{grid-template-columns:1fr 1fr}#t2{grid-template-columns:repeat(3,1fr)}#r1 div{padding-left:2px}.ctl{gap:6px}.ctl>button{padding:6px 9px;font-size:14px}.rule{gap:2px;font-size:13px}.rule b{padding:0 4px;font-size:17px;line-height:30px}}
 </style>
 <div id="bar"><button data-d="-1" aria-label="1年前">−1年</button><svg id="mini" viewBox="220 150 190 94" role="img" aria-label="小さなダイヤル。回せます"><use href="#gg"/></svg><div class="yy"><svg class="ic" viewBox="0 0 128 128" aria-hidden="true"><use id="mi"/></svg><span id="my"></span></div><button data-d="1" aria-label="1年後">＋1年</button></div>
@@ -105,13 +108,13 @@ button,th,[data-k],[data-z],h1,h2{user-select:none;-webkit-user-select:none}
 <div><h2>10年で1周</h2>
 <div><h3>西暦の末尾から 3 を引く</h3><div class="rule" id="ru1"></div><p style="margin-top:6px">3を引くのは、西暦4年が1番の甲（きのえ）だから。</p></div>
 <div class="tiles" id="t1"></div>
-<div class="why"><h3>なぜ10？</h3><svg id="w1" viewBox="0 0 230 170" aria-hidden="true"></svg><p>1日に1字ずつ、甲から癸まで数えて10日。癸の次はまた甲に戻ります。この10日が「旬」で、3回でほぼ1か月です。（1日を甲にしたのは見本）</p><div class="d2y"><div>日<b>10日</b><small>甲 → 癸</small><small>1旬</small></div><i aria-hidden="true">→</i><div>年<b>10年</b><small>甲 → 癸</small><small>1周</small></div></div><p>日を数えた10個の字を、あとから年にも使いました。1年に1字ずつ進むので、10年で1周です。</p></div>
+<div class="why"><h3>なぜ10？</h3><svg id="w1" viewBox="0 0 230 170" aria-hidden="true"></svg><div class="pl" data-f="a"><button data-p="-1" aria-label="1日戻る" title="1日戻る"></button><button data-p="0"></button><button data-p="1" aria-label="1日進む" title="1日進む"></button></div><p>1日に1字ずつ、甲から癸まで数えて10日。癸の次はまた甲に戻ります。この10日が「旬」で、3回でほぼ1か月です。（1日を甲にしたのは見本）</p><div class="d2y"><div>日<b>10日</b><small>甲 → 癸</small><small>1旬</small></div><i aria-hidden="true">→</i><div>年<b>10年</b><small>甲 → 癸</small><small>1周</small></div></div><p>日を数えた10個の字を、あとから年にも使いました。1年に1字ずつ進むので、10年で1周です。</p></div>
 <div><h3>「え」と「と」の意味は？</h3><div class="eto"><div data-k="2"><b>え</b>＝兄<small>ひ の え</small><small>火の兄</small><span class="k">丙</span></div><div data-k="3"><b>と</b>＝弟<small>ひ の と</small><small>火の弟</small><span class="k">丁</span></div></div><p>木・火・土・金・水の5つ × 兄と弟の2つ ＝ 10。兄（え）と弟（と）を続けて「えと」です。</p></div>
 <button class="nx" data-d="10">10年後も同じ字</button></div>
 <div><h2>12年で1周</h2>
 <div><h3>12で割った余りから 3 を引く</h3><div class="rule" id="ru2"></div><p style="margin-top:6px">3を引くのは、西暦4年が1番の子（ね）だから。</p></div>
 <div class="tiles" id="t2"></div>
-<div class="why"><h3>なぜ12？</h3><svg id="w2" viewBox="0 0 200 226" aria-hidden="true"></svg><p>地球が1周（1年）するたびに、木星は1マス進む。12マスで太陽を1周します。（大きさと距離はイメージ。木星は正確には11.86年）</p><div class="d2y"><div>木星<b>1年</b><small>1マス進む</small><small>1字</small></div><i aria-hidden="true">→</i><div>木星<b>12年</b><small>12マス進む</small><small>1周</small></div></div><p>木星の位置で年を数えたので、年を12で数えるようになりました。</p></div>
+<div class="why"><h3>なぜ12？</h3><svg id="w2" viewBox="0 0 200 226" aria-hidden="true"></svg><div class="pl" data-f="b"><button data-p="-1" aria-label="1年戻る" title="1年戻る"></button><button data-p="0"></button><button data-p="1" aria-label="1年進む" title="1年進む"></button></div><p>地球が1周（1年）するたびに、木星は1マス進む。12マスで太陽を1周します。（大きさと距離はイメージ。番号は十二支の順番に合わせた見本。木星は正確には11.86年）</p><div class="d2y"><div>木星<b>1年</b><small>1マス進む</small><small>1字</small></div><i aria-hidden="true">→</i><div>木星<b>12年</b><small>12マス進む</small><small>1周</small></div></div><p>木星の位置で年を数えたので、年を12で数えるようになりました。</p></div>
 <div><h3>意味は？</h3><div class="eto"><div data-z="7">もとは印<small>8番目の印</small><span class="k">未</span></div><div data-z="7">あとで動物<small>ひつじ</small><svg class="ic" viewBox="0 0 128 128" style="font-size:38px;margin:auto" aria-hidden="true"><use href="#i-ewe"/></svg></div></div><p>もとは12か月の順番を示す印。動物は、あとから結びつけられました。</p></div>
 <button class="nx" data-d="12">12年後も同じ字</button></div>
 </div></div></header>
@@ -158,7 +161,7 @@ thead th:not(:first-child),td button{position:relative}th i,td i{position:absolu
 <p style="margin-bottom:14px">読む順は左から、<b class="r">①横軸の十干</b> → <b class="b">②縦軸の十二支</b>。マスの左上の数字が1番の甲子から60番の癸亥までの順番です。2つの輪は同時に1つずつ進むので、<b>奇数は奇数、偶数は偶数としか組みません</b>。だから甲（1）と未（8）の「甲未」はありません。60番の次は1番に戻り、これが「還暦」です。</p>
 <p id="rg"></p><div class="scroll" id="sc"><table id="mx"></table></div>
 <button data-d="60" style="margin-top:14px">60年後（両方とも同じ字）</button>
-<p class="note">年は1月1日で切り替えています。九星気学などでは立春（2月4日ごろ）を境にするのが一般的です。どんな年かという話は昔からの見立てや言い伝えで、運勢や相場を示すものではありません。絵：Noto Emoji（Apache License 2.0）　Ver.3.1</p>
+<p class="note">年は1月1日で切り替えています。九星気学などでは立春（2月4日ごろ）を境にするのが一般的です。どんな年かという話は昔からの見立てや言い伝えで、運勢や相場を示すものではありません。絵：Noto Emoji（Apache License 2.0）　Ver.3.3</p>
 </div></section>
 
 <script>
@@ -201,7 +204,7 @@ $('snd').onclick=()=>{on=!on;$('snd').setAttribute('aria-pressed',on);$('snd').t
 const gs=$('gear'),mn=$('mini');
 const pt=e=>{const m=e.currentTarget==mn,el=m?mn:gs,r=el.getBoundingClientRect(),[vx,vy,vw,vh]=m?[220,150,190,94]:[0,0,700,396],k=Math.max(vw/r.width,vh/r.height);return[vx+vw/2+(e.clientX-r.left-r.width/2)*k,vy+vh/2+(e.clientY-r.top-r.height/2)*k]};
 /* 表示 */
-let shown=0,cur=2027,pos=2027,raf=0,syncR=true;
+const FX={};let shown=0,cur=2027,pos=2027,raf=0,syncR=true;
 const wave=(x,y)=>[22,15,8].map((r,i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${i%2?'#fff8e6':'#1f3f77'}" stroke="#fff8e6" stroke-width="1.5"/>`).join('');
 let sg='';for(let r=0;r<4;r++)for(let c=-1;c<7;c++)sg+=wave(c*44+(r%2)*22,190+r*13);
 const cloud=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0h64a8 8 0 0 1 0 16H52a7 7 0 0 0 0 14h40a8 8 0 0 1 0 16H22a8 8 0 0 1 0-16h8a7 7 0 0 0 0-14H0a8 8 0 0 1 0-16Z" fill="#e3ad33"/>`;
@@ -213,6 +216,7 @@ const head=y=>{if(y==shown)return;shown=y;const s=si(y),b=bi(y);$('d1').dataset.
 const detail=y=>{const s=si(y),b=bi(y);
  const ru=(t,n,m,o,k,at)=>`<span>${t}</span><b>${n}</b><span>${n<4?`＋${m} `:''}− 3 ＝</span><b ${at}>${o}番</b><b class="k" ${at}>${k}</b>`;
  $('ru1').innerHTML=ru('末尾',y%10,10,s+1,S[s],`data-k="${s}"`);$('ru2').innerHTML=ru('余り',y%12,12,b+1,B[b],`data-z="${b}"`);
+ for(const f of['a','b'])if(FX[f]&&!FX[f].on)FX[f].sync();
  for(const e of document.querySelectorAll('.ev'))e.classList.toggle('now',e.dataset.go==y);
  $('hy').innerHTML=`${y}年 ${pair(y)}（${mod(y-4,60)+1}番）`;
  $('mean').innerHTML=`<div class="r" data-k="${s}">${ic(SI[s])}<b>${SM[s][0]}</b><p>${SM[s][1]}</p></div><i>×</i><div class="b" data-z="${b}">${ic(BI[b])}<b>${BM[b][0]}</b><p>${BM[b][1]}</p></div>`;
@@ -247,23 +251,26 @@ const gearAt=e=>{const[x,y]=pt(e),n=pos-4;aim(null);
  else if(R<R2+14&&R>88)link({z:String(mod(Math.round((Math.atan2(y-CY,x-c2)/G-180+30*n)/30),12))});else link(pin)};
 /* 磁石の枠：狙った場所へ滑って吸い付き、スクロールしても離れない */
 const mg=document.body.appendChild(Object.assign(document.createElement('div'),{id:'mg'}));
-const T='button,.eto>div,th,.reel div,.rule b,.dash>*,.mean>div,.why,h1,h2,.cards>div,.ev,#era';
+const T='button,.eto>div,th,.reel div,.rule b,.dash>*,.mean>div,.dg,.wg,#ea,#ju,h1,h2,.cards>div,.ev,#era';
 let tg=null,box=null,off=null,at0=0,live=0,mx=-1,my=-1;
 const aim=t=>{if(t==tg)return;tg=t;if(!t){mg.style.opacity=0;return}const q=t.getBoundingClientRect(),n=[q.left,q.top,q.width,q.height];off=box&&mg.style.opacity=='1'?box.map((v,i)=>v-n[i]):[4,4,-8,-8];at0=performance.now();if(!live){live=1;requestAnimationFrame(follow)}};
 const follow=t=>{if(!tg||!tg.isConnected){live=0;tg=null;mg.style.opacity=0;return}
  const q=tg.getBoundingClientRect(),c=tg.closest('.scroll,.reel'),u=Math.min(1,Math.max(0,t-at0)/170),k=(1-u)**3*(1-1.5*u);let see=1;
  if(c){const w=c.getBoundingClientRect(),cx=q.left+q.width/2,cy=q.top+q.height/2;see=cx>w.left+(tg.closest('td')?78:0)&&cx<w.right&&cy>w.top&&cy<w.bottom}
  box=[q.left,q.top,q.width,q.height].map((v,i)=>v+off[i]*k);const pad=3;
- mg.style.transform=`translate(${box[0]-pad}px,${box[1]-pad}px)`;mg.style.width=box[2]+pad*2+'px';mg.style.height=box[3]+pad*2+'px';mg.style.borderRadius=tg.id=='pic'?'50%':Math.max(8,Math.min(25,(parseFloat(getComputedStyle(tg).borderTopLeftRadius)||6)+pad))+'px';mg.style.opacity=see?1:0;requestAnimationFrame(follow)};
-const over=e=>{if(!e||e.closest?.('#gear,#mini'))return;aim(e.closest?.(T)||null);link(info(e)||pin)};
+ mg.style.transform=`translate(${box[0]-pad}px,${box[1]-pad}px)`;mg.style.width=box[2]+pad*2+'px';mg.style.height=box[3]+pad*2+'px';mg.style.borderRadius=tg.id=='pic'||tg.matches('.dg')?'50%':Math.max(8,Math.min(25,(parseFloat(getComputedStyle(tg).borderTopLeftRadius)||6)+pad))+'px';mg.style.opacity=see?1:0;requestAnimationFrame(follow)};
+const over=e=>{if(!e||e.closest?.('#gear,#mini'))return;const q=e.closest?.(T);aim(q&&!q.matches('.wg,#ea,#ju')?q:null);link(info(e)||pin)};
 const refresh=()=>{link(lkd,1);if(mx>=0){const e=document.elementFromPoint(mx,my);if(e&&!e.closest('#gear,#mini'))over(e)}};
 let hit=null,offT=0,pty='mouse';
 addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;mx=e.clientX;my=e.clientY;if(!e.buttons)over(e.target)});
 document.documentElement.addEventListener('pointerleave',()=>{mx=-1;aim(null);link(pin)});
-addEventListener('pointerdown',e=>{pty=e.pointerType;if(e.button)return;clearTimeout(offT);if(pty!='mouse')over(e.target);hit=e.target.closest?.(T);if(hit?.closest('.reel'))hit=null;hit?.classList.add('pu')},true);
+addEventListener('pointerdown',e=>{pty=e.pointerType;if(e.button)return;clearTimeout(offT);if(pty!='mouse')over(e.target);hit=e.target.closest?.(T);if(hit?.closest('.reel'))hit=null;if(!hit?.matches('#ea,#ju'))hit?.classList.add('pu')},true);
 const rel=e=>{hit?.classList.remove('pu');hit=null;if(e.pointerType!='mouse'){if(e.type=='pointercancel'){aim(null);link(pin)}else offT=setTimeout(()=>aim(null),450)}};
 addEventListener('pointerup',rel,true);addEventListener('pointercancel',rel,true);
-document.addEventListener('click',e=>{const t=e.target.closest(T);if(t)tap();const o=info(e.target),btn=e.target.closest('button'),go=!btn&&e.target.closest('[data-go]');if(go){pin=null;spin(+go.dataset.go);return}
+document.addEventListener('click',e=>{const t=e.target.closest(T);if(t)tap();const o=info(e.target),btn=e.target.closest('button'),go=!btn&&e.target.closest('[data-go]');const fg=e.target.closest('.dg,.wg'),pn=e.target.closest('#ea,#ju');
+ if(pn){mode('b',false);FX.b.step(1);return}
+ if(fg){const a=fg.matches('.dg');mode(a?'a':'b',false);FX[a?'a':'b'].set(+(a?fg.dataset.d:fg.dataset.z));pin=o;link(o);spin(cur+(a?mod(fg.dataset.k-si(cur),10):mod(fg.dataset.z-bi(cur),12)));return}
+ if(go){pin=null;spin(+go.dataset.go);return}
  if(!btn||pty!='mouse'){const n=btn?null:o;pin=n&&!same(n,pin)?n:null;link(pin||(pty=='mouse'?o:null))}
  const h=e.target.closest('h1,h2');if(h?.tagName=='H1')$('go').click();else if(h)h.scrollIntoView({behavior:'smooth',block:'start'})});
 
@@ -300,17 +307,24 @@ $('go').onclick=()=>{clearTimeout(tm);user=0;const y=new Date().getFullYear();if
 $('t1').innerHTML=(matchMedia('(min-width:641px)').matches?[0,1,2,3,4,5,6,7,8,9]:[0,1,2,3,4,5,6,7,8,9]).map(i=>`<button data-t="1" data-k="${i}" data-n="${i}">${ic(SI[i])}<small>${SY[i]}</small><span class="k"><i>${i+1}</i>${S[i]}</span></button>`).join('');
 $('t2').innerHTML=B.map((c,i)=>`<button data-t="2" data-z="${i}" data-n="${i}">${ic(BI[i])}<small>${BY[i]}</small><span class="k"><i>${i+1}</i>${c}</span></button>`).join('');
 const nar=matchMedia('(max-width:640px)').matches,DC=nar?5:10,DH=nar?74:48;$('w1').setAttribute('viewBox',nar?'0 0 124 240':'0 0 230 170');
-$('w1').innerHTML=['上旬','中旬','下旬'].map((t,j)=>`<text x="16" y="${10+j*DH}" font-size="13" font-weight="700">${t}</text><text x="${nar?66:74}" y="${10+j*DH}" font-size="11">${j*10+1}〜${j*10+10}日</text>`+S.map((c,i)=>{const x=(nar?14:13)+i%DC*(nar?24:22.6),y=31+j*DH+(i/DC|0)*24;return`<circle class="dd" cx="${x}" cy="${y}" r="10.3"/><text class="dt k" x="${x}" y="${y+.5}" font-size="13">${c}</text>`}).join('')).join('')+`<text id="dl" x="${nar?62:115}" y="${nar?230:158}" font-size="${nar?10.5:15}" font-weight="700"></text>`;
-{const D=[...document.querySelectorAll('.dd')],X=[...document.querySelectorAll('.dt')];let d=-1;
- const step=()=>{d=d>33?0:d+1;const n=Math.min(d,29);D.forEach((e,i)=>e.setAttribute('fill',i==n&&d<30?'#ffd23f':i<=n?'#d9a520':'#ffffff2b'));X.forEach((e,i)=>e.style.fill=i<=n?'#2a1d12':'#fff');$('dl').textContent=d>29?'10日 × 3回 ＝ 約1か月':`${n+1}日目は ${S[n%10]}（${SY[n%10]}）`};step();setInterval(step,600)}
+$('w1').innerHTML=['上旬','中旬','下旬'].map((t,j)=>`<text x="16" y="${10+j*DH}" font-size="13" font-weight="700">${t}</text><text x="${nar?66:74}" y="${10+j*DH}" font-size="11">${j*10+1}〜${j*10+10}日</text>`+S.map((c,i)=>{const x=(nar?14:13)+i%DC*(nar?24:22.6),y=31+j*DH+(i/DC|0)*24;return`<g class="dg" data-k="${i}" data-d="${j*10+i}"><circle class="dd" cx="${x}" cy="${y}" r="10.3"/><text class="dt k" x="${x}" y="${y+.5}" font-size="13">${c}</text></g>`}).join('')).join('')+`<text id="dl" x="${nar?62:115}" y="${nar?230:158}" font-size="${nar?10.5:15}" font-weight="700"></text>`;
+{const D=[...document.querySelectorAll('.dd')],X=[...document.querySelectorAll('.dt')],F=FX.a={on:true,v:-1};
+ F.show=()=>{const n=Math.min(F.v,29);D.forEach((e,i)=>e.setAttribute('fill',i==n&&F.v<30?'#ffd23f':i<=n?'#d9a520':'#ffffff2b'));X.forEach((e,i)=>e.style.fill=i<=n?'#2a1d12':'#fff');$('dl').textContent=F.v>29?'10日 × 3回 ＝ 約1か月':`${n+1}日目は ${S[n%10]}（${SY[n%10]}）`};
+ F.step=d=>{F.v=mod(Math.min(F.v,29)+d,30);F.show()};F.set=v=>{F.v=v;F.show()};F.sync=()=>F.set(Math.floor(Math.min(F.v,29)/10)*10+si(cur));
+ const auto=()=>{if(F.on){F.v=F.v>33?0:F.v+1;F.show()}};auto();setInterval(auto,600)}
 /* 地球が正月の線を越えるたび、木星が1マス進む */
 const PT=(r,a)=>[100+r*Math.sin(a*G),96-r*Math.cos(a*G)].map(v=>v.toFixed(2)).join(' ');
-$('w2').innerHTML=`<circle cx="100" cy="96" r="33" fill="none" stroke="#ffffff40"/>${Array.from({length:12},(_,i)=>`<path class="wd" d="M${PT(50,-i*30-1)}A50 50 0 0 0 ${PT(50,-i*30-29)}L${PT(72,-i*30-29)}A72 72 0 0 1 ${PT(72,-i*30-1)}Z"/>`).join('')}${Array.from({length:12},(_,i)=>{const[x,y]=PT(61,-i*30-15).split(' ');return`<text class="wn" x="${x}" y="${y}" font-size="14" font-weight="700">${i+1}</text>`}).join('')}<path id="ny" d="M100 80V46" stroke="#ffd23f" stroke-width="2"/><circle cx="100" cy="96" r="15" fill="#ffd23f"/><text x="100" y="97" font-size="12" style="fill:#2a1d12">太陽</text><g id="ea"><circle r="11" fill="#7fd0f7"/><text font-size="9" style="fill:#0d2547" font-weight="700">地球</text></g><g id="ju"><circle r="12" fill="#edbd8b"/><text font-size="10" style="fill:#4a230a" font-weight="700">木星</text></g><circle cx="18" cy="207" r="11" fill="#7fd0f7"/><text x="18" y="207" font-size="9" style="fill:#0d2547" font-weight="700">地球</text><text id="et" x="58" y="208" font-size="15"></text><circle cx="108" cy="207" r="12" fill="#edbd8b"/><text x="108" y="207" font-size="10" style="fill:#4a230a" font-weight="700">木星</text><text id="jt" x="156" y="208" font-size="15"></text>`;
-{const W=[...document.querySelectorAll('.wd')],N=[...document.querySelectorAll('.wn')],Y=3000;let was=-1,t0=performance.now();
- const run=t=>{let p=Math.max(0,(t-t0)/Y);if(p>12.8){t0=t;p=0;was=-1}const q=Math.min(p,12),k=Math.min(11,Math.floor(q)),f=q-Math.floor(q);
-  const at=(id,r,a)=>$(id).setAttribute('transform',`translate(${PT(r,a)})`);at('ea',33,-q*360);at('ju',85,-q*30);
-  const st=p>=12?12:k;if(st!=was){was=st;W.forEach((e,i)=>e.setAttribute('fill',st==12||i==k?'#ffd23f':i<k?'#d9a520':'#ffffff26'));N.forEach((e,i)=>e.style.fill=st==12||i<=k?'#2a1d12':'#fff');$('et').textContent=st==12?'12周':`${k+1}周目`;$('jt').textContent=st==12?'1周！':`${k+1}マス目`}
+$('w2').innerHTML=`<circle cx="100" cy="96" r="33" fill="none" stroke="#ffffff40"/>${Array.from({length:12},(_,i)=>{const[x,y]=PT(61,-i*30-15).split(' ');return`<g class="wg" data-z="${i}"><path class="wd" d="M${PT(50,-i*30-1)}A50 50 0 0 0 ${PT(50,-i*30-29)}L${PT(72,-i*30-29)}A72 72 0 0 1 ${PT(72,-i*30-1)}Z"/><text class="wn" x="${x}" y="${y}" font-size="14" font-weight="700">${i+1}</text></g>`}).join('')}<path id="ny" d="M100 80V46" stroke="#ffd23f" stroke-width="2"/><circle cx="100" cy="96" r="15" fill="#ffd23f"/><text x="100" y="97" font-size="12" style="fill:#2a1d12">太陽</text><g id="ea"><circle r="11" fill="#7fd0f7"/><text font-size="9" style="fill:#0d2547" font-weight="700">地球</text></g><g id="ju"><circle r="12" fill="#edbd8b"/><text font-size="10" style="fill:#4a230a" font-weight="700">木星</text></g><circle cx="18" cy="207" r="11" fill="#7fd0f7"/><text x="18" y="207" font-size="9" style="fill:#0d2547" font-weight="700">地球</text><text id="et" x="58" y="208" font-size="15"></text><circle cx="108" cy="207" r="12" fill="#edbd8b"/><text x="108" y="207" font-size="10" style="fill:#4a230a" font-weight="700">木星</text><text id="jt" x="161" y="208" font-size="13"></text>`;
+{const W=[...document.querySelectorAll('.wd')],N=[...document.querySelectorAll('.wn')],Y=3000,F=FX.b={on:true,v:0};let was=-1,tp=null,l=performance.now();
+ const go=v=>{tp=v};F.step=d=>{const b=tp??Math.min(F.v,11.99),n=Math.floor(b)+d;if(n<0||n>11){F.v=n<0?11.99:0;go(mod(n,12)+.5)}else go(n+.5)};F.set=i=>go(i+.5);F.sync=()=>{if(Math.floor(tp??F.v)!=bi(cur))F.set(bi(cur))};
+ const run=t=>{const dt=Math.min(60,t-l);l=t;if(F.on){tp=null;F.v+=dt/Y;if(F.v>12.8){F.v=0;was=-1}}else if(tp!=null){const d=tp-F.v,s=dt/Math.min(700,1400/Math.max(1,Math.abs(d)));F.v=Math.abs(d)<=s?tp:F.v+Math.sign(d)*s}
+  const q=Math.min(F.v,12),k=Math.min(11,Math.floor(q)),at=(id,r,a)=>$(id).setAttribute('transform',`translate(${PT(r,a)})`);at('ea',33,-q*360);at('ju',85,-q*30);
+  const st=F.v>=12?12:k;if(st!=was){was=st;W.forEach((e,i)=>e.setAttribute('fill',st==12||i==k?'#ffd23f':i<k?'#d9a520':'#ffffff26'));N.forEach((e,i)=>e.style.fill=st==12||i<=k?'#2a1d12':'#fff');$('et').textContent=st==12?'12周':`${k+1}周目`;$('jt').textContent=st==12?'1周！':`${k+1}マス目 ${B[k]}`}
   requestAnimationFrame(run)};requestAnimationFrame(run)}
+/* 再生・停止・1つずつ */
+const PI={m:'M15 5 7 12l8 7ZM5 5h2.500v14H5Z',p:'M9 5l8 7-8 7ZM16.500 5H19v14h-2.500Z',play:'M7 4l13 8-13 8Z',stop:'M6 5h4v14H6ZM14 5h4v14h-4Z'},pic2=d=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`;
+const mode=(f,o)=>{FX[f].on=o;const b=document.querySelector(`.pl[data-f=${f}] [data-p="0"]`);b.innerHTML=pic2(o?PI.stop:PI.play)+(o?'止める':'再生');b.setAttribute('aria-pressed',o)};
+for(const p of document.querySelectorAll('.pl')){p.children[0].innerHTML=pic2(PI.m);p.children[2].innerHTML=pic2(PI.p);mode(p.dataset.f,true);p.onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=p.dataset.f,d=+b.dataset.p;if(d){mode(f,false);FX[f].step(d)}else mode(f,!FX[f].on)}}
 /* 年表：★は最初から見せる。[時代, 年の範囲, 出来事[年, 名前, 読み, 説明, ★, 場所]] */
 const RE='<ruby>干支<rt>えと</rt></ruby>',ER=[
 ['はじまり','古代中国',[['殷の時代　3000年以上前','日付を'+RE+'で書く','','亀の甲や骨に刻んだ文字に、もう'+RE+'の日付があります。',1],['そのあと','木星で年を数える','','約12年で空を1周する木星の位置が、年の呼び名になりました。',1],['後漢　1〜3世紀','60を順番に並べる方式へ','','木星は正確には11.86年。ずれるので、空を見ずに順番に数えるように。今もその続きです。',1]]],
