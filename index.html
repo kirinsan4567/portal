@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KIRIN 不動産アプリプラットフォーム | 住まいの賢い管理・計画</title>
-<meta name="description" content="住宅ローン返済シミュレーター、不動産売却益計算、すみかえNAVI、KIRIN Insights、東京マンション管理費・修繕費マップ、生活利便性マップ、路線価マップ、駅スコアランキング、任侠マップ。住まいの意思決定を支えるアプリ群へのポータル。">
+<meta name="description" content="住宅ローン返済シミュレーター、不動産売却益計算、すみかえNAVI、KIRIN Insights、東京マンション管理費・修繕費マップ、生活利便性マップ、路線価マップ、駅スコアランキング、任侠マップ、地震シミュレーター。住まいの意思決定を支えるアプリ群へのポータル。">
 <link rel="icon" type="image/jpeg" href="img/giraffe-icon.jpg">
 <link rel="apple-touch-icon" href="img/giraffe-icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -565,6 +565,7 @@
   .stop.stop-rosenka { border-top-color: #e0553c; }
   .stop.stop-eki { border-top-color: #c9a24e; }
   .stop.stop-ninkyo { border-top-color: #7d8590; }
+  .stop.stop-quake { border-top-color: #d92626; }
   .stop.stop-soon { border-top-color: #8b1e3f; }
 
   .shine-chevron {
@@ -663,6 +664,7 @@
   .card-top.tint-eki { background: radial-gradient(120% 140% at 15% 15%, rgba(201,162,78,0.26), var(--navy-panel) 65%); }
   .card-top.tint-ninkyo { background: radial-gradient(120% 140% at 15% 15%, rgba(125,133,144,0.28), var(--navy-panel) 65%); }
   .card-top.tint-mosaic { background: radial-gradient(120% 140% at 15% 15%, rgba(216,178,90,0.22), var(--navy-panel) 65%); }
+  .card-top.tint-quake { background: radial-gradient(120% 140% at 15% 15%, rgba(217,38,38,0.24), var(--navy-panel) 65%); }
   .card-top.tint-soon { background: radial-gradient(120% 140% at 15% 15%, rgba(139,30,63,0.30), var(--navy-panel) 65%); }
   .card-top.tint-kanrihi { background: radial-gradient(120% 140% at 15% 15%, rgba(110,119,129,0.30), var(--navy-panel) 65%); }
   .card-top.tint-insights { background: radial-gradient(120% 140% at 15% 15%, rgba(74,134,214,0.28), var(--navy-panel) 65%); }
@@ -1001,7 +1003,11 @@
       <rect x="1" y="1" width="38" height="38" rx="9" fill="#0F1217" stroke="#3a3f47" stroke-width="0.8"/>
       <image href="img/icon-mosaic.png" x="1" y="1" width="38" height="38" clip-path="inset(0 round 9px)" preserveAspectRatio="xMidYMid slice"/>
     </symbol>
-    <!-- 10: Coming soon — えんじ色の「？」 -->
+    <!-- 10: 地震シミュレーター（アプリ内のアイコン） -->
+    <symbol id="icon-quake-real" viewBox="0 0 40 40">
+      <image href="img/icon-quake.png" x="1" y="1" width="38" height="38" preserveAspectRatio="xMidYMid meet"/>
+    </symbol>
+    <!-- 11: Coming soon — えんじ色の「？」 -->
     <symbol id="icon-soon-real" viewBox="0 0 40 40">
       <rect x="1" y="1" width="38" height="38" rx="9" fill="#8B1E3F"/>
       <text x="20" y="28.5" text-anchor="middle" font-family="Space Grotesk, Helvetica, Arial, sans-serif" font-weight="700" font-size="25" fill="#FFFFFF">?</text>
@@ -1166,14 +1172,23 @@
             </span>
             <span class="stop-label" data-i18n="l9">住まい選びの安全を確認する</span>
           </a>
-          <a href="#app-10" class="stop sky-tile stop-soon">
+          <a href="#app-10" class="stop sky-tile stop-quake">
             <span class="stop-bignum">10</span>
+            <span class="stop-q" data-i18n="q10">大地震のとき、<br>部屋はどうなる？</span>
+            <span class="stop-icon-row">
+              <span class="stop-icon"><svg viewBox="0 0 40 40"><use href="#icon-quake-real" /></svg></span>
+              <span class="stop-appname" data-i18n="a10">地震<br>シミュレーター</span>
+            </span>
+            <span class="stop-label" data-i18n="l10">揺れ方を部屋ごとに確かめる</span>
+          </a>
+          <a href="#app-11" class="stop sky-tile stop-soon">
+            <span class="stop-bignum">11</span>
             <span class="stop-q">Coming soon!</span>
             <span class="stop-icon-row">
               <span class="stop-icon"><svg viewBox="0 0 40 40"><use href="#icon-soon-real" /></svg></span>
-              <span class="stop-appname" data-i18n="a10">準備中</span>
+              <span class="stop-appname" data-i18n="a11">準備中</span>
             </span>
-            <span class="stop-label" data-i18n="l10">新しいアプリを準備中</span>
+            <span class="stop-label" data-i18n="l11">新しいアプリを準備中</span>
           </a>
         </div>
       </div>
@@ -1437,17 +1452,44 @@
       </div>
     </div>
 
-    <!-- 10 coming soon -->
-    <div class="card ticked" id="app-10" data-price="soon">
+    <!-- 10 quake simulator -->
+    <div class="card ticked" id="app-10" data-jp-only data-price="free">
+      <span class="tick-br"></span><span class="tick-bl"></span>
+      <div class="card-top tint-quake">
+        <span class="card-bignum">10</span>
+        <div class="card-head">
+          <span class="head-icon"><svg viewBox="0 0 40 40"><use href="#icon-quake-real" /></svg></span>
+          <h2 data-i18n="n10">地震シミュレーター</h2>
+        </div>
+        <div class="price-row"><span class="price-tag free" data-i18n="p-free">無料</span></div>
+        <p class="desc" data-i18n="d10">マンションや戸建ての部屋で、地震の揺れによって家具や水槽、お風呂のお湯がどう動くかを3Dで再生。耐震・制振・免震の違い、住所から読み込む地盤、首都直下・南海トラフ・過去の地震などの想定を選んで比べられ、階のずれ（層間変形角）や最上階の揺れ幅も数値で確かめられます。結果は簡易計算による目安です。</p>
+      </div>
+      <div class="card-divider"></div>
+      <div class="shot-wrap">
+        <div class="shot-frame">
+          <div class="shot-chrome"><span></span><span></span><span></span></div>
+          <div class="shot-stage"><img class="zoomable" data-full="img/promo-quake-full.jpg" src="img/promo-quake.jpg" alt="地震シミュレーターの紹介画像" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="lang-note en-only">※ Currently available in Japanese only</p>
+        <a class="card-cta" data-i18n="cta-open" href="https://kirinsan4567.github.io/quakesim/" target="_blank" rel="noopener">
+          アプリを開く <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 11 coming soon -->
+    <div class="card ticked" id="app-11" data-price="soon">
       <span class="tick-br"></span><span class="tick-bl"></span>
       <div class="card-top tint-soon">
-        <span class="card-bignum">10</span>
+        <span class="card-bignum">11</span>
         <div class="card-head">
           <span class="head-icon"><svg viewBox="0 0 40 40"><use href="#icon-soon-real" /></svg></span>
           <h2>Coming soon!</h2>
         </div>
         <div class="price-row"><span class="price-tag soon" data-i18n="p-soon">準備中</span></div>
-        <p class="desc" data-i18n="d10">新しいアプリを準備中です。公開まで、もう少しお待ちください。</p>
+        <p class="desc" data-i18n="d11">新しいアプリを準備中です。公開まで、もう少しお待ちください。</p>
       </div>
       <div class="card-divider"></div>
       <div class="shot-wrap">
@@ -1520,7 +1562,7 @@
 
     <div class="faq-item">
       <p class="faq-q"><span class="q-mark">Q.</span><span data-i18n="fq4">料金はかかりますか？</span></p>
-      <p class="faq-a" data-i18n="fa4">住宅ローン返済シミュレーター、Insights、東京マンション管理費・修繕費マップ、駅スコアランキング、任侠マップ、MOSAIC STUDIOは無料でご利用いただけます。生活利便性マップも無料でご利用いただけますが、経路検索機能は有料です（詳しくは<a href="https://note.com/kirin34567/n/n456e6a9a0f7b" target="_blank" rel="noopener">noteの記事</a>をご覧ください）。路線価マップも無料でご利用いただけますが、地点登録機能の一部は有料です。不動産売却益計算シミュレーターとすみかえNAVIは有料で、note.comでご購入いただくとアプリへのリンクとパスコードが発行されます。</p>
+      <p class="faq-a" data-i18n="fa4">住宅ローン返済シミュレーター、Insights、東京マンション管理費・修繕費マップ、駅スコアランキング、任侠マップ、地震シミュレーター、MOSAIC STUDIOは無料でご利用いただけます。生活利便性マップも無料でご利用いただけますが、経路検索機能は有料です（詳しくは<a href="https://note.com/kirin34567/n/n456e6a9a0f7b" target="_blank" rel="noopener">noteの記事</a>をご覧ください）。路線価マップも無料でご利用いただけますが、地点登録機能の一部は有料です。不動産売却益計算シミュレーターとすみかえNAVIは有料で、note.comでご購入いただくとアプリへのリンクとパスコードが発行されます。</p>
     </div>
 
     <div class="faq-item">
@@ -1736,9 +1778,14 @@
       'h-extra': 'Extras',
       'extra-note': 'Not about housing, but also made by KIRIN.',
       dex1: 'Blur and pixelate images, make collages, and create split images for multi-post layouts on SNS &mdash; strips for X, grids and carousels for Instagram, and Threads. Nothing is sent to a server, not even images or personal data, and it works offline.',
-      a10: 'In preparation',
-      l10: 'A new app is on the way',
-      d10: 'A new app is in the works. Please stay tuned for its release.',
+      q10: 'In a big quake,<br>what happens in your room?',
+      a10: 'Earthquake<br>Simulator',
+      l10: 'See the shaking room by room',
+      n10: 'Earthquake Simulator',
+      d10: 'Replays in 3D how furniture, aquariums and bath water move in a condo or house during an earthquake. Compare earthquake-resistant, vibration-damped and base-isolated buildings, ground conditions loaded from an address, and scenarios such as a Tokyo inland quake, the Nankai Trough or past earthquakes. Story drift and top-floor sway are shown as numbers. Results are simplified estimates.',
+      a11: 'In preparation',
+      l11: 'A new app is on the way',
+      d11: 'A new app is in the works. Please stay tuned for its release.',
       'cta-open': 'Open app <span class="arrow">&rarr;</span>',
       'cta-note': 'View on note (Japanese) <span class="arrow">&rarr;</span>',
       fq1: 'What is this site?',
@@ -1748,7 +1795,7 @@
       fq3: 'Is it safe? Is the information I enter sent anywhere?',
       fa3: 'The simulators are designed to run their calculations in your browser and do not send or store what you enter on external servers. To improve the site we use Google Analytics, which collects only anonymized access data such as pages viewed and time on page. The amounts and household details you enter are never sent to Google Analytics. For details, see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s Privacy Policy</a>.',
       fq4: 'Is there a fee?',
-      fa4: 'The Mortgage Repayment Simulator, Insights, the Tokyo Condo Management &amp; Repair Fee Map, the Station Score Ranking, the Ninkyo Map and MOSAIC STUDIO are free. The Livability Map is also free, but its route search feature is paid (see the <a href="https://note.com/kirin34567/n/n456e6a9a0f7b" target="_blank" rel="noopener">note article</a>, in Japanese, for details). The Rosenka Map is also free, but some of its point-saving features are paid. The Property Sale Profit Simulator and Sumikae NAVI are paid: when you purchase them on note.com (in Japanese), you receive a link to the app and a passcode.',
+      fa4: 'The Mortgage Repayment Simulator, Insights, the Tokyo Condo Management &amp; Repair Fee Map, the Station Score Ranking, the Ninkyo Map, the Earthquake Simulator and MOSAIC STUDIO are free. The Livability Map is also free, but its route search feature is paid (see the <a href="https://note.com/kirin34567/n/n456e6a9a0f7b" target="_blank" rel="noopener">note article</a>, in Japanese, for details). The Rosenka Map is also free, but some of its point-saving features are paid. The Property Sale Profit Simulator and Sumikae NAVI are paid: when you purchase them on note.com (in Japanese), you receive a link to the app and a passcode.',
       fq5: 'Can I rely on the results as they are?',
       fa5: 'Each app&rsquo;s results are estimates based on general calculation logic. Please confirm actual interest rates, tax amounts, lending criteria and so on with financial institutions, tax accountants or other professionals, and use the results at your own discretion.',
       fq6: 'How do I report a bug or ask a question?',
