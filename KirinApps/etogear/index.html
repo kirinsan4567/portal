@@ -2,6 +2,12 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>干支の歯車</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%2296%22 fill=%22%23fff6df%22/%3E%3Cpath transform=%22translate%28154.0 173.6%29%22 d=%22M72.9 32.5L103.4 60.5L83.7 85.7L49.2 62.8A79.8 79.8 0 0 1 28.5 74.5L28.5 74.5L30.3 115.9L-1.4 119.8L-9.7 79.2A79.8 79.8 0 0 1 -32.5 72.9L-32.5 72.9L-60.5 103.4L-85.7 83.7L-62.8 49.2A79.8 79.8 0 0 1 -74.5 28.5L-74.5 28.5L-115.9 30.3L-119.8 -1.4L-79.2 -9.7A79.8 79.8 0 0 1 -72.9 -32.5L-72.9 -32.5L-103.4 -60.5L-83.7 -85.7L-49.2 -62.8A79.8 79.8 0 0 1 -28.5 -74.5L-28.5 -74.5L-30.3 -115.9L1.4 -119.8L9.7 -79.2A79.8 79.8 0 0 1 32.5 -72.9L32.5 -72.9L60.5 -103.4L85.7 -83.7L62.8 -49.2A79.8 79.8 0 0 1 74.5 -28.5L74.5 -28.5L115.9 -30.3L119.8 1.4L79.2 9.7A79.8 79.8 0 0 1 72.9 32.5Z%22 fill=%22%23c4391f%22/%3E%3Cpath transform=%22translate%28332.8 313.2%29%22 d=%22M-74.5 -74.0L-93.4 -110.9L-67.8 -128.2L-40.8 -96.8A105.0 105.0 0 0 1 -16.7 -103.7L-16.7 -103.7L-10.4 -144.6L20.5 -143.5L23.9 -102.2A105.0 105.0 0 0 1 47.4 -93.7L47.4 -93.7L76.6 -123.1L100.9 -104.1L79.4 -68.7A105.0 105.0 0 0 1 93.4 -47.9L93.4 -47.9L134.3 -54.6L142.8 -24.9L104.6 -8.9A105.0 105.0 0 0 1 103.8 16.1L103.8 16.1L140.8 34.8L130.2 63.8L89.9 54.3A105.0 105.0 0 0 1 74.5 74.0L74.5 74.0L93.4 110.9L67.8 128.2L40.8 96.8A105.0 105.0 0 0 1 16.7 103.7L16.7 103.7L10.4 144.6L-20.5 143.5L-23.9 102.2A105.0 105.0 0 0 1 -47.4 93.7L-47.4 93.7L-76.6 123.1L-100.9 104.1L-79.4 68.7A105.0 105.0 0 0 1 -93.4 47.9L-93.4 47.9L-134.3 54.6L-142.8 24.9L-104.6 8.9A105.0 105.0 0 0 1 -103.8 -16.1L-103.8 -16.1L-140.8 -34.8L-130.2 -63.8L-89.9 -54.3A105.0 105.0 0 0 1 -74.5 -74.0Z%22 fill=%22%231f3f77%22/%3E%3Ccircle cx=%22154.0%22 cy=%22173.6%22 r=%2234%22 fill=%22%23efcd78%22/%3E%3Ccircle cx=%22332.8%22 cy=%22313.2%22 r=%2246%22 fill=%22%23efcd78%22/%3E%3C/svg%3E">
+<link rel="alternate icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="干支の歯車">
+<meta name="theme-color" content="#7a1822">
 <meta name="claude:search" content="西暦をロールで選ぶか歯車を指で回すと、十干（赤・10枚歯）と十二支（藍・12枚歯）がかみ合って回り、その年の干支で止まるページ。臙脂色の地に和風の絵、音つき。なぜ10と12なのか、どんな年といわれるか、有名人、行事、歴史、60通りのマトリクスつき。干支計算機、えと早見表、還暦、sexagenary cycle calculator。">
 <!--
 確認した資料
@@ -32,8 +38,8 @@ button{font:inherit;min-height:44px;border-radius:22px;cursor:pointer;border:1.5
 .w small,rt{font:10px/1.25 "Hiragino Sans","Noto Sans CJK JP",sans-serif;white-space:nowrap}
 rt{font-weight:400;text-align:center}.ic{width:1em;height:1em;display:block}
 /* 上に固定する小さなダイヤル */
-#bar{position:fixed;inset:0 0 auto 0;z-index:8;background:var(--en);color:var(--cr);display:flex;justify-content:center;align-items:center;gap:8px;padding:5px 8px;box-shadow:0 3px 14px #0006;transform:translateY(-115%);visibility:hidden;transition:transform .22s ease-out,visibility .22s}
-#bar.in2{transform:none;visibility:visible}
+#bar{position:fixed;inset:0 0 auto 0;z-index:8;background:var(--en);color:var(--cr);display:flex;justify-content:center;align-items:center;gap:8px;padding:5px 8px;box-shadow:0 3px 14px #0006;transform:translateY(-115%);visibility:hidden;pointer-events:none}
+#bar.in2{transform:none;visibility:visible;pointer-events:auto;transition:transform .2s ease-out}
 #bar,#bar *,#gear,#gear *,.bar,.reels{user-select:none;-webkit-user-select:none}
 #mini{height:88px;width:min(46vw,178px);border-radius:10px;touch-action:none;cursor:grab;display:block}#mini:active{cursor:grabbing}#mini text{pointer-events:none}
 #bar .yy{text-align:center;line-height:1.25;font-weight:700;font-size:17px;white-space:nowrap}#bar .yy .ic{font-size:34px;margin:0 auto 2px}#bar button{padding:6px 10px;font-size:14px;white-space:nowrap}
@@ -55,7 +61,7 @@ button,th,[data-k],[data-z],h1,h2{user-select:none;-webkit-user-select:none}
 
 <style>
 #top{background:var(--en);color:var(--cr);padding:12px 0 0;--r:#ffb8a3;--b:#c2d6ff}
-.bar{display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:auto;padding:0 16px}.bar h1{font-size:20px}
+.bar{display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:auto;padding:0 16px}.bar h1{font-size:20px;display:flex;align-items:center;white-space:nowrap}.bar h1 ruby{line-height:1.5}.logo{width:36px;height:36px;flex:none;margin-right:9px;border-radius:7px;display:block}
 .dash{display:grid;grid-template-columns:1fr clamp(150px,40vw,236px) 1fr;align-items:center;max-width:700px;margin:0 auto;padding:0 8px;text-align:center}
 .dash .k{font-size:clamp(66px,17vw,122px);line-height:1}.dash .y{font-size:clamp(17px,4.4vw,24px);font-weight:700;line-height:1.3}
 .dash em{font-style:normal;font-size:13px;display:block}
@@ -92,7 +98,7 @@ button,th,[data-k],[data-z],h1,h2{user-select:none;-webkit-user-select:none}
 <div id="bar"><button data-d="-1" aria-label="1年前">−1年</button><svg id="mini" viewBox="220 150 190 94" role="img" aria-label="小さなダイヤル。回せます"><use href="#gg"/></svg><div class="yy"><svg class="ic" viewBox="0 0 128 128" aria-hidden="true"><use id="mi"/></svg><span id="my"></span></div><button data-d="1" aria-label="1年後">＋1年</button></div>
 <div id="sb"></div>
 <header id="top">
-<div class="bar"><h1><ruby>干支<rt>えと</rt></ruby>の歯車</h1><span><button id="go">今年に戻る</button> <button id="snd" aria-pressed="true" aria-label="音を切る" title="音を切る"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9Z" fill="currentColor"/><path class="son" d="M16 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="sof" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button></span></div>
+<div class="bar"><h1><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#fff6df"/><path transform="translate(154.0 173.6)" d="M72.9 32.5L103.4 60.5L83.7 85.7L49.2 62.8A79.8 79.8 0 0 1 28.5 74.5L28.5 74.5L30.3 115.9L-1.4 119.8L-9.7 79.2A79.8 79.8 0 0 1 -32.5 72.9L-32.5 72.9L-60.5 103.4L-85.7 83.7L-62.8 49.2A79.8 79.8 0 0 1 -74.5 28.5L-74.5 28.5L-115.9 30.3L-119.8 -1.4L-79.2 -9.7A79.8 79.8 0 0 1 -72.9 -32.5L-72.9 -32.5L-103.4 -60.5L-83.7 -85.7L-49.2 -62.8A79.8 79.8 0 0 1 -28.5 -74.5L-28.5 -74.5L-30.3 -115.9L1.4 -119.8L9.7 -79.2A79.8 79.8 0 0 1 32.5 -72.9L32.5 -72.9L60.5 -103.4L85.7 -83.7L62.8 -49.2A79.8 79.8 0 0 1 74.5 -28.5L74.5 -28.5L115.9 -30.3L119.8 1.4L79.2 9.7A79.8 79.8 0 0 1 72.9 32.5Z" fill="#c4391f"/><path transform="translate(332.8 313.2)" d="M-74.5 -74.0L-93.4 -110.9L-67.8 -128.2L-40.8 -96.8A105.0 105.0 0 0 1 -16.7 -103.7L-16.7 -103.7L-10.4 -144.6L20.5 -143.5L23.9 -102.2A105.0 105.0 0 0 1 47.4 -93.7L47.4 -93.7L76.6 -123.1L100.9 -104.1L79.4 -68.7A105.0 105.0 0 0 1 93.4 -47.9L93.4 -47.9L134.3 -54.6L142.8 -24.9L104.6 -8.9A105.0 105.0 0 0 1 103.8 16.1L103.8 16.1L140.8 34.8L130.2 63.8L89.9 54.3A105.0 105.0 0 0 1 74.5 74.0L74.5 74.0L93.4 110.9L67.8 128.2L40.8 96.8A105.0 105.0 0 0 1 16.7 103.7L16.7 103.7L10.4 144.6L-20.5 143.5L-23.9 102.2A105.0 105.0 0 0 1 -47.4 93.7L-47.4 93.7L-76.6 123.1L-100.9 104.1L-79.4 68.7A105.0 105.0 0 0 1 -93.4 47.9L-93.4 47.9L-134.3 54.6L-142.8 24.9L-104.6 8.9A105.0 105.0 0 0 1 -103.8 -16.1L-103.8 -16.1L-140.8 -34.8L-130.2 -63.8L-89.9 -54.3A105.0 105.0 0 0 1 -74.5 -74.0Z" fill="#1f3f77"/><circle cx="154.0" cy="173.6" r="34" fill="#efcd78"/><circle cx="332.8" cy="313.2" r="46" fill="#efcd78"/></svg><ruby>干支<rt>えと</rt></ruby>の歯車</h1><span><button id="go">今年に戻る</button> <button id="snd" aria-pressed="true" aria-label="音を切る" title="音を切る"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9Z" fill="currentColor"/><path class="son" d="M16 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="sof" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button></span></div>
 <div class="dash" aria-live="polite">
 <div class="r" id="d1"><em>① <ruby>十干<rt>じっかん</rt></ruby></em><div class="y" id="y1"></div><div class="k" id="k1"></div></div>
 <svg id="pic" viewBox="0 0 240 240" role="img" aria-label="干支の絵"></svg>
@@ -161,7 +167,7 @@ thead th:not(:first-child),td button{position:relative}th i,td i{position:absolu
 <p style="margin-bottom:14px">読む順は左から、<b class="r">①横軸の十干</b> → <b class="b">②縦軸の十二支</b>。マスの左上の数字が1番の甲子から60番の癸亥までの順番です。2つの輪は同時に1つずつ進むので、<b>奇数は奇数、偶数は偶数としか組みません</b>。だから甲（1）と未（8）の「甲未」はありません。60番の次は1番に戻り、これが「還暦」です。</p>
 <p id="rg"></p><div class="scroll" id="sc"><table id="mx"></table></div>
 <button data-d="60" style="margin-top:14px">60年後（両方とも同じ字）</button>
-<p class="note">年は1月1日で切り替えています。九星気学などでは立春（2月4日ごろ）を境にするのが一般的です。どんな年かという話は昔からの見立てや言い伝えで、運勢や相場を示すものではありません。絵：Noto Emoji（Apache License 2.0）　Ver.3.6</p>
+<p class="note">年は1月1日で切り替えています。九星気学などでは立春（2月4日ごろ）を境にするのが一般的です。どんな年かという話は昔からの見立てや言い伝えで、運勢や相場を示すものではありません。絵：Noto Emoji（Apache License 2.0）　Ver.3.7</p>
 </div></section>
 
 <script>
@@ -285,7 +291,7 @@ const mvv=e=>{if(!g){if(e.pointerType=='mouse')gearAt(e);return}if(!g.mv&&Math.h
 const up=e=>{if(!g)return;const q=g;g=null;gs.classList.remove('gd');if(e.pointerType!='mouse')link(pin);if(!q.mv&&e.type=='pointerup')tap();if(!q.mv)return spin(e.type=='pointerup'?q.was+1:q.was);const v=e.timeStamp-q.t>70?0:q.v;spin(Math.round(pos+Math.max(-24,Math.min(24,v*260))))};
 for(const el of[gs,mn]){el.onpointerdown=down;el.onpointermove=mvv;el.onpointerup=up;el.onpointercancel=up;el.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})}
 const bars=()=>{const v=innerHeight,t=document.documentElement.scrollHeight,h=Math.max(36,v*v/t);$('sb').style.height=h+'px';$('sb').style.transform=`translateY(${(v-h)*Math.min(1,Math.max(0,scrollY/(t-v||1)))}px)`};addEventListener('scroll',bars,{passive:true});addEventListener('resize',bars);setTimeout(bars,300);
-const seen=new IntersectionObserver(es=>{const e=es[es.length-1];$('bar').classList.toggle('in2',!e.isIntersecting&&e.boundingClientRect.top<0)},{rootMargin:'-96px 0px 0px 0px',threshold:0});seen.observe(gs);
+const band=()=>$('bar').classList.toggle('in2',gs.getBoundingClientRect().bottom<96);addEventListener('scroll',band,{passive:true});addEventListener('resize',band);band();
 
 /* ロール */
 $('r2').innerHTML=Array.from({length:HI-LO+1},(_,i)=>`<div data-k="${(i+6)%10}">${Math.floor((LO+i)/10)}<b>${i%10}</b></div>`).join('');
