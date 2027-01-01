@@ -61,12 +61,12 @@ button,th,[data-k],[data-z],h1,h2{user-select:none;-webkit-user-select:none}
 .dash em{font-style:normal;font-size:13px;display:block}
 #pic{width:100%;display:block}
 .ctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:2px auto 6px;padding:0 10px}
-.ctl>button{white-space:nowrap;padding:6px 12px}.bar>span{display:flex;gap:8px;align-items:center}.bar button{font-size:14px;padding:6px 12px}#snd{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center}#snd[aria-pressed=true] .sof,#snd[aria-pressed=false] .son{display:none}#snd[aria-pressed=false]{opacity:.75}.pm{display:grid;gap:8px;justify-self:end}.pm button{padding:6px 14px}
+.ctl>button{white-space:nowrap;padding:6px 12px}.bar>span{display:flex;gap:8px;align-items:center}.bar button{font-size:14px;padding:6px 12px}#go{background:var(--gold);color:#2a1d12;border-color:var(--gold);font-weight:700}#snd{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center}#snd[aria-pressed=true] .sof,#snd[aria-pressed=false] .son{display:none}#snd[aria-pressed=false]{opacity:.75}.pm{display:grid;gap:8px;justify-self:end}.pm button{padding:6px 14px}
 .reels{display:flex;align-items:center;background:light-dark(#fffaf0,#120d06);border-radius:12px;padding:0 10px;position:relative;font-weight:700;color:var(--ink);--r:#b5301c}
 .reels::before{content:"";position:absolute;inset:38px 4px;border-radius:8px;background:var(--hit)}
 .reel{height:114px;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;position:relative;cursor:grab;user-select:none;-webkit-user-select:none;padding:38px 0;-webkit-mask:linear-gradient(#0005,#000 35%,#000 65%,#0005);mask:linear-gradient(#0005,#000 35%,#000 65%,#0005)}
 .reel::-webkit-scrollbar{display:none}.reel div{height:38px;line-height:38px;font-size:27px;scroll-snap-align:center;font-variant-numeric:tabular-nums}
-#reels #r1{-webkit-mask:linear-gradient(#0002 33%,#000 34%,#000 66%,#0002 67%);mask:linear-gradient(#0002 33%,#000 34%,#000 66%,#0002 67%)}#r1 div{text-align:right;padding-left:8px}#r2 div{color:var(--r);padding:0 5px 0 0}.reels>span{position:relative}
+#r2 div{padding:0 5px 0 8px}#r2 b{color:var(--r)}.reels>span{position:relative}
 #era{text-align:center;font-size:14px}
 .mach{position:relative;max-width:1000px;margin:auto}
 #gear{display:block;width:100%;max-width:760px;margin:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;position:relative;z-index:1;margin-bottom:-4.5%}
@@ -87,7 +87,7 @@ button,th,[data-k],[data-z],h1,h2{user-select:none;-webkit-user-select:none}
 .tiles .on{background:#fff}#t1 .on{color:var(--R)}#t2 .on{color:var(--B)}
 .why svg{width:100%;display:block;max-height:190px}.why #w2,.why #w1{max-height:340px}.why text{fill:#fff;text-anchor:middle;dominant-baseline:central}
 .two .nx{align-self:start;justify-self:center;font-size:15px;padding:6px 12px}
-@media(max-width:640px){#t1{grid-template-columns:1fr 1fr}#t2{grid-template-columns:repeat(3,1fr)}#r1 div{padding-left:2px}.ctl{gap:6px}.ctl>button{padding:6px 9px;font-size:14px}.rule{gap:2px;font-size:13px}.rule b{padding:0 4px;font-size:17px;line-height:30px}}
+@media(max-width:640px){#t1{grid-template-columns:1fr 1fr}#t2{grid-template-columns:repeat(3,1fr)}.ctl{gap:6px}.ctl>button{padding:6px 9px;font-size:14px}.rule{gap:2px;font-size:13px}.rule b{padding:0 4px;font-size:17px;line-height:30px}}
 </style>
 <div id="bar"><button data-d="-1" aria-label="1年前">−1年</button><svg id="mini" viewBox="220 150 190 94" role="img" aria-label="小さなダイヤル。回せます"><use href="#gg"/></svg><div class="yy"><svg class="ic" viewBox="0 0 128 128" aria-hidden="true"><use id="mi"/></svg><span id="my"></span></div><button data-d="1" aria-label="1年後">＋1年</button></div>
 <div id="sb"></div>
@@ -100,7 +100,7 @@ button,th,[data-k],[data-z],h1,h2{user-select:none;-webkit-user-select:none}
 </div>
 <div id="era"></div>
 <div class="ctl"><div class="pm"><button data-d="-1" aria-label="1年前">−1年</button><button data-d="1" aria-label="1年後">＋1年</button></div>
-<div class="reels" id="reels"><div class="reel" id="r1" tabindex="0" role="spinbutton" aria-label="西暦の10年の位まで"></div><div class="reel" id="r2" tabindex="0" role="spinbutton" aria-label="西暦の末尾"></div><span>年</span></div>
+<div class="reels" id="reels"><div class="reel" id="r2" tabindex="0" role="spinbutton" aria-label="西暦"></div><span>年</span></div>
 </div>
 <div class="mach">
 <svg id="gear" viewBox="0 0 700 396" role="img" aria-label="赤い十干の歯車と藍色の十二支の歯車。指やマウスで回せます"></svg>
@@ -161,7 +161,7 @@ thead th:not(:first-child),td button{position:relative}th i,td i{position:absolu
 <p style="margin-bottom:14px">読む順は左から、<b class="r">①横軸の十干</b> → <b class="b">②縦軸の十二支</b>。マスの左上の数字が1番の甲子から60番の癸亥までの順番です。2つの輪は同時に1つずつ進むので、<b>奇数は奇数、偶数は偶数としか組みません</b>。だから甲（1）と未（8）の「甲未」はありません。60番の次は1番に戻り、これが「還暦」です。</p>
 <p id="rg"></p><div class="scroll" id="sc"><table id="mx"></table></div>
 <button data-d="60" style="margin-top:14px">60年後（両方とも同じ字）</button>
-<p class="note">年は1月1日で切り替えています。九星気学などでは立春（2月4日ごろ）を境にするのが一般的です。どんな年かという話は昔からの見立てや言い伝えで、運勢や相場を示すものではありません。絵：Noto Emoji（Apache License 2.0）　Ver.3.3</p>
+<p class="note">年は1月1日で切り替えています。九星気学などでは立春（2月4日ごろ）を境にするのが一般的です。どんな年かという話は昔からの見立てや言い伝えで、運勢や相場を示すものではありません。絵：Noto Emoji（Apache License 2.0）　Ver.3.6</p>
 </div></section>
 
 <script>
@@ -210,7 +210,7 @@ let sg='';for(let r=0;r<4;r++)for(let c=-1;c<7;c++)sg+=wave(c*44+(r%2)*22,190+r*
 const cloud=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0h64a8 8 0 0 1 0 16H52a7 7 0 0 0 0 14h40a8 8 0 0 1 0 16H22a8 8 0 0 1 0-16h8a7 7 0 0 0 0-14H0a8 8 0 0 1 0-16Z" fill="#e3ad33"/>`;
 const plum=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,72,144,216,288].map(a=>`<circle r="8" cy="-9" transform="rotate(${a})" fill="${c}"/>`).join('')}<circle r="4.5" fill="#ffd23f"/></g>`;
 $('pic').innerHTML=`<defs><clipPath id="cp"><circle cx="120" cy="120" r="102"/></clipPath></defs>${Array.from({length:24},(_,i)=>`<circle r="11" cx="120" cy="14" transform="rotate(${i*15} 120 120)" fill="${i%2?'#b5301c':'#1f3f77'}"/>`).join('')}<circle cx="120" cy="120" r="108" fill="#e3ad33"/><g clip-path="url(#cp)"><rect width="240" height="240" fill="#fff6df"/><circle cx="120" cy="106" r="66" fill="#d8452c"/>${cloud(4,46,.8)}${cloud(150,128,.8)}${sg}<use id="pb" x="62" y="66" width="122" height="122"/><use id="ps" x="148" y="36" width="58" height="58"/></g>${plum(46,186,1.15,'#d8452c')}${plum(70,206,.8,'#fff')}${plum(196,186,1,'#d8452c')}`;
-const H=38,sel=(y)=>{$('r1').scrollTop=(Math.floor(y/10)-LO/10)*H;$('r2').scrollTop=(y-LO)*H};
+const H=38,sel=(y)=>{$('r2').scrollTop=(y-LO)*H};
 const head=y=>{if(y==shown)return;shown=y;const s=si(y),b=bi(y);$('d1').dataset.k=$('pic').dataset.k=s;$('d2').dataset.z=$('pic').dataset.z=b;$('k1').textContent=S[s];$('k2').textContent=B[b];$('y1').textContent=SY[s];$('y2').textContent=BY[b];$('pb').setAttribute('href','#i-'+BI[b]);$('mi').setAttribute('href','#i-'+BI[b]);$('my').textContent=y+'年';$('ps').setAttribute('href','#i-'+SI[s]);$('era').textContent=`${y}年　${era(y)}`;
  for(const[t,n]of[['t1',s],['t2',b]])[...$(t).children].forEach((e,i)=>e.classList.toggle('on',i==n));if(syncR)sel(y)};
 const detail=y=>{const s=si(y),b=bi(y);
@@ -230,7 +230,10 @@ const detail=y=>{const s=si(y),b=bi(y);
 const mag=x=>{const n=Math.round(x),r=x-n;return n+r*Math.pow(2*Math.abs(r),1.5)};
 const draw=x=>{const n=x-4,l=mod(36*n,360),r=-mod(30*n,360);$('a1').setAttribute('transform',`rotate(${l})`);$('b1').setAttribute('transform',`rotate(${l})`);$('a2').setAttribute('transform',`rotate(${r})`);$('b2').setAttribute('transform',`rotate(${r})`);const y=Math.min(HI,Math.max(LO,Math.round(x)));if(y!=shown){clack();head(y)}};
 const clamp=y=>Math.min(HI,Math.max(LO,y));let bell=0;
-const spin=(y,o={})=>{y=clamp(y);cancelAnimationFrame(raf);clearTimeout(bell);cur=y;syncR=!o.reel;const from=pos,d=y-from,A=Math.abs(d),T=A<.6?130:Math.min(1700,190+A*62),t0=performance.now();
+/* トラックパッドの残った勢いで、止めた年から動かないようにする */
+let whl=-1e4,qT=0;const quiet=()=>{clearTimeout(qT);qT=setTimeout(()=>$('r2').style.overflowY='',260)};
+const halt=()=>{clearTimeout(tm);if(user){cur=clamp(Math.round(pos));user=0}const q=$('r2');q.scrollTo({top:q.scrollTop,behavior:'instant'});if(performance.now()-whl<300){q.style.overflowY='hidden';quiet()}};
+const spin=(y,o={})=>{halt();y=clamp(y);cancelAnimationFrame(raf);clearTimeout(bell);cur=y;syncR=!o.reel;const from=pos,d=y-from,A=Math.abs(d),T=A<.6?130:Math.min(1700,190+A*62),t0=performance.now();
  const tick=t=>{const u=Math.min(1,Math.max(0,(t-t0)/T));if(u<1){pos=from+d*(1-(1-u)**1.45);draw(mag(pos));raf=requestAnimationFrame(tick)}
   else{const q=(t-t0-T)/150;pos=y;if(q<1&&A>.5){draw(y+Math.sign(d)*.07*Math.sin(q*Math.PI*2)*(1-q));raf=requestAnimationFrame(tick)}else{draw(y);syncR=true;sel(y);detail(y);refresh();if(!o.quiet)bell=setTimeout(chime,60)}}};
  raf=requestAnimationFrame(tick)};
@@ -264,6 +267,7 @@ const refresh=()=>{link(lkd,1);if(mx>=0){const e=document.elementFromPoint(mx,my
 let hit=null,offT=0,pty='mouse';
 addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;mx=e.clientX;my=e.clientY;if(!e.buttons)over(e.target)});
 document.documentElement.addEventListener('pointerleave',()=>{mx=-1;aim(null);link(pin)});
+document.addEventListener('click',e=>{if(e.target.closest('button,.dg,.wg,[data-go],h1'))halt()},true);
 addEventListener('pointerdown',e=>{pty=e.pointerType;if(e.button)return;clearTimeout(offT);if(pty!='mouse')over(e.target);hit=e.target.closest?.(T);if(hit?.closest('.reel'))hit=null;if(!hit?.matches('#ea,#ju'))hit?.classList.add('pu')},true);
 const rel=e=>{hit?.classList.remove('pu');hit=null;if(e.pointerType!='mouse'){if(e.type=='pointercancel'){aim(null);link(pin)}else offT=setTimeout(()=>aim(null),450)}};
 addEventListener('pointerup',rel,true);addEventListener('pointercancel',rel,true);
@@ -284,16 +288,16 @@ const bars=()=>{const v=innerHeight,t=document.documentElement.scrollHeight,h=Ma
 const seen=new IntersectionObserver(es=>{const e=es[es.length-1];$('bar').classList.toggle('in2',!e.isIntersecting&&e.boundingClientRect.top<0)},{rootMargin:'-96px 0px 0px 0px',threshold:0});seen.observe(gs);
 
 /* ロール */
-$('r1').innerHTML=Array.from({length:(HI-LO+1)/10},(_,i)=>`<div>${i+LO/10}</div>`).join('');$('r2').innerHTML=Array.from({length:HI-LO+1},(_,i)=>`<div data-k="${(i+6)%10}">${i%10}</div>`).join('');
-let user=0,tm=0,dg=0;const ix=i=>Math.round($(i).scrollTop/H),read=()=>clamp(user=='r1'?ix('r1')*10+LO+dg:LO+ix('r2'));
-/* 末尾は全年ぶん続いた1本の帯。9の次は0になり、10年の位も繰り上がる */
-for(const id of['r1','r2']){const r=$(id);let m=null,skip=0;
- const mine=()=>{if(user==id)return;const y=user?read():cur;cancelAnimationFrame(raf);clearTimeout(bell);user=id;dg=y%10;syncR=false;pos=y;sel(y)};
+$('r2').innerHTML=Array.from({length:HI-LO+1},(_,i)=>`<div data-k="${(i+6)%10}">${Math.floor((LO+i)/10)}<b>${i%10}</b></div>`).join('');
+let user=0,tm=0;const ix=i=>Math.round($(i).scrollTop/H),read=()=>clamp(LO+ix('r2'));
+/* 全年ぶん続いた1本の帯 */
+for(const id of['r2']){const r=$(id);let m=null,skip=0;
+ const mine=()=>{if(user==id)return;const y=user?read():cur;cancelAnimationFrame(raf);clearTimeout(bell);user=id;syncR=false;pos=y;sel(y)};
  r.addEventListener('scroll',()=>{if(user!=id)return;
-  if(id=='r1'){pos=clamp(r.scrollTop/H*10+LO+dg);$('r2').scrollTop=(read()-LO)*H}else{pos=clamp(LO+r.scrollTop/H);$('r1').scrollTop=Math.floor(ix('r2')/10)*H}
+  pos=clamp(LO+r.scrollTop/H);
   draw(mag(pos));clearTimeout(tm);tm=setTimeout(()=>{if(m||user!=id)return;const y=read();user=0;spin(y,{reel:1})},150)});
  const nudge=()=>r.dispatchEvent(new Event('scroll'));
- r.addEventListener('wheel',mine,{passive:true});r.addEventListener('touchstart',mine,{passive:true});r.addEventListener('touchend',nudge);
+ r.addEventListener('wheel',()=>{whl=performance.now();if(r.style.overflowY=='hidden')quiet();else mine()},{passive:true});r.addEventListener('touchstart',mine,{passive:true});r.addEventListener('touchend',nudge);
  r.onpointerdown=e=>{if(e.pointerType!='mouse'||e.button)return;e.preventDefault();r.focus({preventScroll:true});mine();skip=0;m={y:e.clientY,s:r.scrollTop,mv:0,v:0,l:e.clientY,t:e.timeStamp}};
  r.addEventListener('pointermove',e=>{if(!m)return;const d=e.clientY-m.y;if(!m.mv&&Math.abs(d)>4){m.mv=1;r.setPointerCapture(e.pointerId);r.style.scrollSnapType='none'}if(m.mv){const dt=Math.max(1,e.timeStamp-m.t);m.v=m.v*.5+(e.clientY-m.l)/dt*.5;m.l=e.clientY;m.t=e.timeStamp;r.scrollTop=m.s-d}});
  const end=e=>{if(!m)return;const q=m;m=null;skip=q.mv;if(!q.mv)return nudge();const v=e.timeStamp-q.t>70?0:q.v;r.scrollTo({top:Math.round((r.scrollTop-v*260)/H)*H,behavior:'smooth'});setTimeout(()=>{if(!m)r.style.scrollSnapType=''},700);nudge()};
@@ -303,7 +307,7 @@ for(const id of['r1','r2']){const r=$(id);let m=null,skip=0;
  r.onkeydown=e=>{const k={ArrowDown:1,ArrowUp:-1}[e.key];if(k){e.preventDefault();to(ix(id)+k)}else if(e.key=='Enter'){e.preventDefault();clearTimeout(tm);if(user){const y=read();user=0;spin(y,{reel:1})}}}}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d)spin(cur+ +b.dataset.d);else if(b.dataset.y){spin(+b.dataset.y)}else if(b.dataset.n){const t=b.dataset.t=='1'?10:12,now=t==10?si(cur):bi(cur);spin(cur+mod(b.dataset.n-now,t))}});
-$('go').onclick=()=>{clearTimeout(tm);user=0;const y=new Date().getFullYear();if(y!=cur)spin(y);else sel(y)};
+$('go').onclick=()=>spin(new Date().getFullYear());
 $('t1').innerHTML=(matchMedia('(min-width:641px)').matches?[0,1,2,3,4,5,6,7,8,9]:[0,1,2,3,4,5,6,7,8,9]).map(i=>`<button data-t="1" data-k="${i}" data-n="${i}">${ic(SI[i])}<small>${SY[i]}</small><span class="k"><i>${i+1}</i>${S[i]}</span></button>`).join('');
 $('t2').innerHTML=B.map((c,i)=>`<button data-t="2" data-z="${i}" data-n="${i}">${ic(BI[i])}<small>${BY[i]}</small><span class="k"><i>${i+1}</i>${c}</span></button>`).join('');
 const nar=matchMedia('(max-width:640px)').matches,DC=nar?5:10,DH=nar?74:48;$('w1').setAttribute('viewBox',nar?'0 0 124 240':'0 0 230 170');
@@ -343,8 +347,6 @@ const XX=document.querySelectorAll('#tl [data-x]'),NX=document.querySelectorAll(
 const fold=o=>{for(const e of XX)e.hidden=!o;$('more').textContent=o?'閉じる':`もっと見る（あと${NX}件）`;$('more').setAttribute('aria-expanded',o)};fold(false);
 $('more').onclick=()=>{const o=$('more').getAttribute('aria-expanded')!='true';fold(o);bars();if(!o)$('his').scrollIntoView({block:'start'})};
 
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({y:cur}));
-const start=d=>{const y=d?.y||new Date().getFullYear();pos=y-1;detail(y);spin(y,{quiet:1})};
-hot?.ready?hot.ready(start):start(hot?.data);
+const Y0=new Date().getFullYear();pos=Y0-1;detail(Y0);spin(Y0,{quiet:1});
 }
 </script></body></html>
